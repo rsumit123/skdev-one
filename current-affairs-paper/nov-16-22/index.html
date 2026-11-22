@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Current affairs quiz — 16 to 22 November 2026</title>
+<style>
+  :root{ color-scheme: only light; }
+  *{box-sizing:border-box}
+  html{background:#F7F6F2}
+  body{
+    margin:0;padding:0;
+    background:#F7F6F2;
+    color:#1C222C;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .registration{position:sticky;top:0;z-index:20;display:flex;height:6px;background:#D8D5CC}
+  .registration span{height:100%;transition:flex-grow .35s ease}
+  .reg-c{background:#0E7C9B}
+  .reg-m{background:#B32570}
+  .reg-y{background:#C9971B}
+  .reg-k{background:#1C222C}
+
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px 96px}
+
+  header{padding:50px 0 32px;border-bottom:1px solid #D8D5CC}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;font-size:40px;line-height:1.12;
+    margin:0 0 14px;letter-spacing:-0.01em;color:#1C222C;
+  }
+  .standfirst{color:#5A6472;font-size:15px;margin:0;max-width:54ch}
+  .meta{margin-top:20px;font-size:13px;color:#5A6472}
+
+  .progress{
+    position:sticky;top:6px;z-index:19;
+    background:rgba(247,246,242,.95);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid #D8D5CC;
+    padding:11px 0;margin-bottom:6px;
+    font-size:13px;color:#5A6472;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+
+  .q{padding:32px 0;border-bottom:1px solid #D8D5CC}
+  .q-head{display:flex;gap:12px;align-items:baseline;margin-bottom:12px;flex-wrap:wrap}
+  .folio{font-family:Georgia,serif;font-size:14px;color:#5A6472;min-width:26px}
+  .dateline{font-size:11px;color:#FFFFFF;background:#5A6472;padding:2px 7px;border-radius:2px}
+  .topic{font-size:12px;color:#5A6472}
+  .context{
+    font-size:14px;color:#5A6472;margin:0 0 14px;
+    padding-left:14px;border-left:2px solid #D8D5CC;max-width:60ch;
+  }
+  .prompt{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:19px;line-height:1.45;margin:0 0 18px;color:#1C222C;
+  }
+  .opts{display:grid;gap:8px}
+  label.opt{
+    display:flex;gap:12px;align-items:flex-start;
+    background:#FFFFFF;color:#1C222C;
+    border:1px solid #D8D5CC;
+    border-radius:4px;padding:13px 15px;cursor:pointer;
+    transition:background .12s ease,border-color .12s ease;
+    font-size:15px;
+  }
+  label.opt:hover{background:#EFEDE6}
+  label.opt input{margin:3px 0 0;accent-color:#0E7C9B;flex:none}
+  label.opt:focus-within{outline:2px solid #0E7C9B;outline-offset:2px}
+  label.opt.picked{border-color:#0E7C9B;background:#EFEDE6}
+  label.opt.correct{border-color:#1F7A55;border-width:2px}
+  label.opt.wrong{border-color:#B23A35;border-width:2px}
+  .tag{margin-left:auto;font-size:12px;flex:none;padding-left:10px}
+  .tag.ok{color:#1F7A55}
+  .tag.no{color:#B23A35}
+
+  .explain{
+    margin-top:12px;padding:12px 15px;background:#FFFFFF;
+    border:1px solid #D8D5CC;border-left:3px solid #1F7A55;
+    border-radius:0 4px 4px 0;font-size:14px;color:#1C222C;
+  }
+  .explain.no{border-left-color:#B23A35}
+  .explain .lead{font-weight:600;margin-right:6px}
+  .explain.ok .lead{color:#1F7A55}
+  .explain.no .lead{color:#B23A35}
+  .actions{
+    position:fixed;left:0;right:0;bottom:0;z-index:25;
+    background:rgba(247,246,242,.97);border-top:1px solid #D8D5CC;
+    padding:14px 20px;display:flex;gap:12px;justify-content:center;align-items:center;
+    backdrop-filter:blur(6px);
+  }
+  button{
+    font:inherit;font-size:15px;border-radius:4px;cursor:pointer;
+    padding:11px 22px;border:1px solid #D8D5CC;background:#FFFFFF;color:#1C222C;
+  }
+  button.primary{background:#1C222C;color:#FFFFFF;border-color:#1C222C}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button:focus-visible{outline:2px solid #0E7C9B;outline-offset:2px}
+
+  .result{display:none;padding:38px 0 10px;border-bottom:1px solid #D8D5CC}
+  .result.show{display:block}
+  .score{font-family:Georgia,serif;font-size:64px;line-height:1;margin:0;color:#1C222C}
+  .score small{font-size:26px;color:#5A6472}
+  .verdict{margin:12px 0 0;color:#5A6472;font-size:15px}
+  .compare{
+    margin-top:18px;padding:12px 15px;border-left:3px solid #C9971B;
+    background:#FFFFFF;font-size:14px;color:#1C222C;
+  }
+  .review-head{font-family:Georgia,serif;font-size:22px;margin:36px 0 6px;font-weight:400;color:#1C222C}
+  .review-sub{color:#5A6472;font-size:14px;margin:0 0 18px}
+  .miss{
+    border-left:3px solid #B23A35;background:#FFFFFF;border-top:1px solid #D8D5CC;
+    border-right:1px solid #D8D5CC;border-bottom:1px solid #D8D5CC;
+    padding:14px 16px;margin-bottom:12px;font-size:14px;border-radius:0 4px 4px 0;
+  }
+  .miss p{margin:0 0 7px}
+  .miss .qt{font-family:Georgia,serif;font-size:16px;color:#1C222C}
+  .miss .you{color:#B23A35}
+  .miss .right{color:#1F7A55}
+  .miss .note{color:#5A6472;font-size:13px;margin:0}
+  .allright{
+    border-left:3px solid #1F7A55;background:#FFFFFF;
+    border-top:1px solid #D8D5CC;border-right:1px solid #D8D5CC;border-bottom:1px solid #D8D5CC;
+    padding:14px 16px;font-size:14px;border-radius:0 4px 4px 0;color:#1C222C;
+  }
+
+  @media (max-width:560px){
+    h1{font-size:31px}
+    .prompt{font-size:17px}
+    .score{font-size:52px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (forced-colors:active){
+    label.opt{border:1px solid currentColor}
+    label.opt.correct,label.opt.wrong{border-width:3px}
+  }
+</style>
+</head>
+<body>
+
+<div class="registration" aria-hidden="true">
+  <span class="reg-c" id="regC" style="flex-grow:0"></span>
+  <span class="reg-m" id="regM" style="flex-grow:0"></span>
+  <span class="reg-y" id="regY" style="flex-grow:0"></span>
+  <span class="reg-k" id="regK" style="flex-grow:0"></span>
+</div>
+
+<div class="wrap">
+
+<header>
+  <h1>Current affairs: the week of 16 to 22 November</h1>
+  <p class="standfirst">Ten topics, two questions each. Every question sets up its own background first, so you can reason your way through even if you missed the story when it ran.</p>
+  <p class="meta">One answer each. Nothing is scored until you check. After that, every question shows why the right answer is right.</p>
+</header>
+
+<div class="progress">
+  <span id="counter">0 of 20 answered</span>
+  <span id="lastScore"></span>
+</div>
+
+<form id="quiz"></form>
+
+<section class="result" id="result" aria-live="polite">
+  <p class="score"><span id="scoreNum">0</span><small> / 20</small></p>
+  <p class="verdict" id="verdict"></p>
+  <div class="compare" id="compare" style="display:none"></div>
+  <h2 class="review-head" id="reviewHead">What you missed</h2>
+  <p class="review-sub" id="reviewSub"></p>
+  <div id="review"></div>
+</section>
+
+</div>
+
+<div class="actions">
+  <button type="button" class="primary" id="check" disabled>Check answers</button>
+  <button type="button" id="reset">Start over</button>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    day: "Nov 17", topic: "Great powers",
+    ctx: "Quad leaders met in Manila for the first time in two years. They announced joint maritime patrol flights, a critical minerals push and a business forum in Mumbai. Two days later Trump sat down with Xi and Putin in Shenzhen.",
+    q: "Why did analysts treat the timing of the Quad meeting as significant?",
+    opts: [
+      "It signalled Washington's Asian partners still counted before it met Beijing",
+      "It let the Quad agree a common line on Ukraine before Russia joined in",
+      "It was needed to close India's trade deal before the new US tariffs kicked in",
+      "It helped Japan and Australia win observer seats at the Shenzhen summit"
+    ],
+    a: 0,
+    note: "Holding the Quad just before Shenzhen reassured India, Japan and Australia that a US deal with China and Russia wouldn't come at their expense."
+  },
+  {
+    day: "Nov 20", topic: "Great powers",
+    ctx: "The Shenzhen declaration signed by Trump, Xi and Putin covered UN reform, raising oil supplies, cutting nuclear risks and limiting the International Criminal Court's reach over leaders.",
+    q: "Which clause served Putin's personal interest most directly?",
+    opts: [
+      "Raising production and supply of oil and refined petroleum products",
+      "Curbing the International Criminal Court's reach over leaders",
+      "Reforming the UN so it reflects today's balance of power",
+      "Holding talks to reduce nuclear risks and proliferation"
+    ],
+    a: 1,
+    note: "The ICC has an arrest warrant out against Putin over Ukraine. Oil supply helps Russia as a country, but the ICC clause protects him personally."
+  },
+  {
+    day: "Nov 18", topic: "Courts",
+    ctx: "The Supreme Court suspended the life sentences of two men convicted in the Bilkis Bano case and granted them bail, citing 17 years in jail and, for one, a severe disability. The editorial accepted that bail is the rule but still criticised the order.",
+    q: "What was the editorial's main objection?",
+    opts: [
+      "People convicted of rape and murder should never get bail",
+      "The victim wasn't heard and the reasons weren't spelt out",
+      "Seventeen years in jail is too short to justify suspension",
+      "Only the President can suspend a sentence once it is final"
+    ],
+    a: 1,
+    note: "The paper didn't oppose bail in principle. It said the process was opaque and selective, and that a victim's right to be heard, which the court itself has upheld, was ignored."
+  },
+  {
+    day: "Nov 21", topic: "Courts",
+    ctx: "The Supreme Court allowed the Karthigai Deepam lamp to be lit on a disputed stone pillar on Madurai's Thiruparankundram hill on November 24. It called this a one-time measure and said it was not recognising anyone's customary, religious or property right.",
+    q: "Why did the court frame it this way?",
+    opts: [
+      "So the permission can't later be cited as proof of a right to the site",
+      "Because the hill is protected and the ASI must approve it every year",
+      "Because the High Court had already ruled that the pillar is the dargah's",
+      "So the state government can settle the matter before the next festival"
+    ],
+    a: 0,
+    note: "The court wanted the festival to go ahead without deciding the dispute. It said the permission can't be used as evidence by either side when the appeals are heard."
+  },
+  {
+    day: "Nov 19", topic: "Voter rolls",
+    ctx: "Shashi Tharoor argued that the Election Commission's recent climbdowns, such as dropping the Form 6 declaration and letting excluded voters file forms again, amount to admitting the SIR was flawed.",
+    q: "Why does he say these reversals still fall short?",
+    opts: [
+      "The changes came only after the Supreme Court ordered them",
+      "Excluded voters must still prove citizenship with Aadhaar",
+      "Most states where the SIR already ended get no remedy at all",
+      "The new forms can be filed only at district offices in person"
+    ],
+    a: 2,
+    note: "Tharoor points out that about 75% of India, including Bihar, Bengal and Karnataka, finished the SIR before the fixes, so voters cut there get no relief."
+  },
+  {
+    day: "Nov 22", topic: "Voter rolls",
+    ctx: "The BJP in Uttar Pradesh told its booth workers to file only Form 6 (additions) and Form 8 (corrections) in the current roll revision, and no Form 7 (objections seeking deletion). Chief Minister Yogi Adityanath has said 1.27 crore Hindu voters were wrongly removed in the SIR.",
+    q: "What best explains the party's change of approach?",
+    opts: [
+      "The Election Commission has barred parties from filing Form 7",
+      "Form 7 has been scrapped for the summary revision across states",
+      "It now believes the deletions hurt its own supporters most",
+      "Opposition parties agreed to stop filing Form 6 in exchange"
+    ],
+    a: 2,
+    note: "After complaints and FIRs over bulk Form 7 filings, and its own claim that Hindu voters were lost, the BJP's focus shifted to adding names, not removing them."
+  },
+  {
+    day: "Nov 21", topic: "Wages debate",
+    ctx: "Modi told industry it took the corporate tax cut but didn't raise salaries. Surjit Bhalla replied that salaried jobs are at a record high. He says graduates' starting pay fell even as the number of graduates rose from about 42 million to 97 million.",
+    q: "How does Bhalla explain the flat graduate salaries?",
+    opts: [
+      "Firms spent their tax savings on buybacks, not on hiring",
+      "Inflation ate away raises, so real pay only looks flat",
+      "AI has replaced many entry-level jobs in IT services",
+      "Graduates more than doubled, so supply outran demand"
+    ],
+    a: 3,
+    note: "His point is basic supply and demand. When the number of graduates more than doubles, the price of a fresh graduate's labour falls, whatever firms do with their profits."
+  },
+  {
+    day: "Nov 21", topic: "Wages debate",
+    ctx: "Bhalla used the saying 'ulta chor kotwal ko daante' (the thief scolds the policeman) to argue that the government is blaming firms for responding sensibly to incentives the government itself created.",
+    q: "Which policy does he say blunts competition and innovation?",
+    opts: [
+      "Higher tariffs and quality control orders that shield firms",
+      "The 2019 corporate tax cut that mainly helped big companies",
+      "Labour codes that make hiring and firing workers harder",
+      "Production subsidies tied to meeting export targets"
+    ],
+    a: 0,
+    note: "He argues that protection from imports through tariffs and QCOs lets firms profit without innovating. He wants those scrapped and more trade deals signed."
+  },
+  {
+    day: "Nov 20", topic: "Money matters",
+    ctx: "The EPFO approved a systematic withdrawal plan. Retirees can draw their provident fund in monthly, quarterly or yearly instalments, with the balance still earning interest, instead of taking it all at once.",
+    q: "What problem is the plan mainly meant to solve?",
+    opts: [
+      "Retirees taking the whole corpus at once and outliving it",
+      "Employers delaying their PF contributions by several months",
+      "EPFO paying less interest than ordinary bank fixed deposits",
+      "Workers withdrawing PF early to fund buying a house"
+    ],
+    a: 0,
+    note: "Most retirees have no pension income. Staggered payouts from a corpus that keeps earning interest work like a pension and lower the risk of running out of money."
+  },
+  {
+    day: "Nov 19", topic: "Money matters",
+    ctx: "Airlines are running 3.5% fewer domestic flights in November and December than a year ago. Analysts cited jet fuel, which is about 40% of operating costs, and the weak rupee.",
+    q: "Why does a weak rupee hurt airlines even on purely domestic routes?",
+    opts: [
+      "Foreign tourists cancel trips within India whenever the rupee falls",
+      "Airport charges are revised in step with the exchange rate",
+      "Plane leases, maintenance and fuel are largely priced in dollars",
+      "Domestic fares are capped at levels set in dollar terms"
+    ],
+    a: 2,
+    note: "Airlines earn in rupees but pay for aircraft leases, engines, spares and much of their fuel in dollars. A weaker rupee raises costs without raising revenue."
+  },
+  {
+    day: "Nov 22", topic: "Big projects",
+    ctx: "Adani Green's 1,500 MW pumped storage project at Tarali in Satara has received two stop-work orders. The forest department issued one last week. Now the Maharashtra Pollution Control Board has issued another.",
+    q: "What was the Pollution Control Board's specific objection?",
+    opts: [
+      "Work lacked approval from the National Board for Wildlife",
+      "The company cut the project's stated cost by 99 per cent",
+      "Villagers weren't paid compensation for land taken over",
+      "Work began without consent under the water and air laws"
+    ],
+    a: 3,
+    note: "The MPCB said excavation began without its 'consent to establish' under the Water and Air Acts. The wildlife board point was the forest department's order, and the cost cut was the Express report that started it."
+  },
+  {
+    day: "Nov 22", topic: "Big projects",
+    ctx: "Amit Shah called the 11,200 MW Siang Upper Multipurpose Project a national project key to energy security and strategic interests, and offered a rehabilitation package. China is building a 60,000 MW project upstream on the same river, the Yarlung Tsangpo.",
+    q: "What strategic logic does the government give for a big dam downstream?",
+    opts: [
+      "Its reservoir could absorb sudden water releases from upstream",
+      "It would give India a stronger legal claim to the river's flow",
+      "It would let India export surplus power to Bangladesh cheaply",
+      "It would block Chinese troops from moving down the river valley"
+    ],
+    a: 0,
+    note: "India worries that China could release large volumes of water or cut flows in the lean season. A large reservoir gives India a buffer against both."
+  },
+  {
+    day: "Nov 22", topic: "Borders",
+    ctx: "Indian and Chinese Corps Commanders held a second round of talks to calm tensions in Arunachal Pradesh. Chief Minister Pema Khandu said 'transgressions keep happening.'",
+    q: "What reason did Khandu give for the repeated face-offs?",
+    opts: [
+      "Indian patrols were scaled back under the 2020 disengagement",
+      "China doesn't accept the McMahon Line as the actual boundary",
+      "Snow buries the boundary pillars, confusing both sides' troops",
+      "Grazing rights between border villages were never settled"
+    ],
+    a: 1,
+    note: "The McMahon Line, agreed between British India and Tibet in 1914, is India's boundary in Arunachal. Beijing rejects it and claims the state, so its patrols keep crossing."
+  },
+  {
+    day: "Nov 19", topic: "Borders",
+    ctx: "Security forces killed LeT commander Lateef Bhat in Kulgam. Police called him the Valley's last listed local terrorist. They say only two Kashmiri youths joined LeT in three years, and around 30 Pakistani militants are still active.",
+    q: "What do the police figures actually suggest?",
+    opts: [
+      "Local recruitment has stopped entirely for five years",
+      "Forces can now be drawn down from south Kashmir",
+      "Militancy goes on, now driven mostly by foreigners",
+      "All of LeT's commanders in J&K have been killed"
+    ],
+    a: 2,
+    note: "Local recruitment is near zero but not zero, and about 30 foreign militants remain. The threat has changed shape. It hasn't ended."
+  },
+  {
+    day: "Nov 20", topic: "Governance",
+    ctx: "Pratap Bhanu Mehta argues that India's real stagnation is in state capacity. India has very few public employees per person, posts commonly sit 27% to 40% vacant, and there are only about 1.1 judges per 100,000 people.",
+    q: "How, in his view, does a shortage of staff breed corruption?",
+    opts: [
+      "Low pay pushes the few officials left to take bribes just to get by",
+      "Vacant posts get filled by contract staff loyal to politicians",
+      "Too few staff can't enforce rules for all, so they pick and choose",
+      "Short-staffed offices keep paper records that are easy to fake"
+    ],
+    a: 2,
+    note: "When a handful of inspectors oversee thousands of units, enforcement is necessarily selective. That gives them discretion, and discretion creates room for rents and injustice."
+  },
+  {
+    day: "Nov 22", topic: "Governance",
+    ctx: "Maharashtra's Food and Drug Administration withdrew its High Court case against the Centre's food regulator, FSSAI, over a 'parallel licensing' system. The withdrawal came on a state government directive.",
+    q: "What reason did state officials give for pulling the case?",
+    opts: [
+      "The High Court had no jurisdiction over a central food regulator",
+      "FSSAI had already scrapped its parallel licensing portal",
+      "Centre-state disputes should be settled by talks, not courts",
+      "The state had lost a near-identical case the year before"
+    ],
+    a: 2,
+    note: "Officials cited Supreme Court judgments saying disputes between the Centre and states should be resolved amicably, with the matter first taken up with the Chief Secretary."
+  },
+  {
+    day: "Nov 19", topic: "Treaties and law",
+    ctx: "At COP31, Pakistan's PM said water must never be 'weaponised.' India's Environment Minister Bhupender Yadav replied that sharing rivers can't rest on 'archaic mechanisms' cut off from the wider relationship between two countries. India has kept the Indus Waters Treaty in abeyance since the Pahalgam attack.",
+    q: "What link was Yadav drawing?",
+    opts: [
+      "Climate change alone has now made the 1960 treaty unworkable",
+      "Water sharing can't be separated from ties, terror included",
+      "Disputes should be sent to the Court of Arbitration again",
+      "Any new deal must also include China as an upstream state"
+    ],
+    a: 1,
+    note: "India does cite climate and demographic change, but Yadav's core point was that water cooperation can't continue as if cross-border terrorism weren't happening."
+  },
+  {
+    day: "Nov 21", topic: "Treaties and law",
+    ctx: "The International Court of Justice found Myanmar guilty of genocide against the Rohingya, the first time a state has been convicted under the 1948 Genocide Convention. The editorial called the verdict 'not enough.'",
+    q: "Why is it likely to change little on the ground?",
+    opts: [
+      "Myanmar has since withdrawn from the Genocide Convention itself",
+      "The court's ruling covered only the army, not the state",
+      "Bangladesh refused to accept the court's jurisdiction",
+      "Enforcement runs through the UN Security Council's vetoes"
+    ],
+    a: 3,
+    note: "The ICJ can't enforce its rulings itself. That needs the Security Council, where Russia and China, which have backed Myanmar's junta, hold vetoes."
+  },
+  {
+    day: "Nov 17", topic: "Exams and jobs",
+    ctx: "Several states told the Nilekani task force on exam reform that Class 12 board marks should count towards NEET, the single national entrance test for medical seats.",
+    q: "What problem were the states mainly pointing to?",
+    opts: [
+      "Board exams are far harder to leak than one national test",
+      "One high-stakes test has fed coaching and dummy schools",
+      "States want medical seats kept for their own residents",
+      "NEET scores don't predict how students do in MBBS"
+    ],
+    a: 1,
+    note: "When one exam decides everything, students skip school for coaching and enrol in 'dummy schools'. Counting board marks gives school learning weight again."
+  },
+  {
+    day: "Nov 17", topic: "Exams and jobs",
+    ctx: "Under the revised Agnipath scheme, Agniveers with multiple skills and technical aptitude will get first preference for the new six-year terms.",
+    q: "What is the likely reason for favouring technical skills?",
+    opts: [
+      "Technical trades are where most Agniveers quit their service early",
+      "Technical branches pay lower pensions, so cost less",
+      "Recruits from cities have mostly chosen tech trades",
+      "Training takes longest there, so longer service pays off"
+    ],
+    a: 3,
+    note: "Ships, radars and aircraft need years of training. Keeping technically skilled recruits longer means the forces get more use out of that training."
+  }
+];
+
+const form = document.getElementById('quiz');
+const counter = document.getElementById('counter');
+const checkBtn = document.getElementById('check');
+const resetBtn = document.getElementById('reset');
+const result = document.getElementById('result');
+let previousScore = null;
+let scored = false;
+
+
+function shuffleAll(){
+  QUESTIONS.forEach(item => {
+    const right = item.opts[item.a];
+    for (let k = item.opts.length - 1; k > 0; k--) {
+      const r = Math.floor(Math.random() * (k + 1));
+      [item.opts[k], item.opts[r]] = [item.opts[r], item.opts[k]];
+    }
+    item.a = item.opts.indexOf(right);
+  });
+}
+function build(){
+  form.innerHTML = '';
+  QUESTIONS.forEach((item, i) => {
+    const block = document.createElement('div');
+    block.className = 'q';
+    block.id = 'q' + i;
+
+    const head = document.createElement('div');
+    head.className = 'q-head';
+    const folio = document.createElement('span');
+    folio.className = 'folio';
+    folio.textContent = i + 1;
+    const dateline = document.createElement('span');
+    dateline.className = 'dateline';
+    dateline.textContent = item.day;
+    const topic = document.createElement('span');
+    topic.className = 'topic';
+    topic.textContent = item.topic;
+    head.appendChild(folio);
+    head.appendChild(dateline);
+    head.appendChild(topic);
+    block.appendChild(head);
+
+    const ctx = document.createElement('p');
+    ctx.className = 'context';
+    ctx.textContent = item.ctx;
+    block.appendChild(ctx);
+
+    const prompt = document.createElement('p');
+    prompt.className = 'prompt';
+    prompt.textContent = item.q;
+    block.appendChild(prompt);
+
+    const opts = document.createElement('div');
+    opts.className = 'opts';
+    item.opts.forEach((text, j) => {
+      const label = document.createElement('label');
+      label.className = 'opt';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'q' + i;
+      input.value = j;
+      const span = document.createElement('span');
+      span.textContent = text;
+      label.appendChild(input);
+      label.appendChild(span);
+      opts.appendChild(label);
+    });
+    block.appendChild(opts);
+    form.appendChild(block);
+  });
+}
+
+function answered(){
+  let n = 0;
+  QUESTIONS.forEach((_, i) => {
+    if (form.querySelector('input[name="q' + i + '"]:checked')) n++;
+  });
+  return n;
+}
+
+function refresh(){
+  const n = answered();
+  counter.textContent = n + ' of 20 answered';
+  checkBtn.disabled = n === 0 || scored;
+
+  const done = n / 20;
+  const parts = [
+    Math.min(done * 4, 1), Math.min(Math.max(done * 4 - 1, 0), 1),
+    Math.min(Math.max(done * 4 - 2, 0), 1), Math.min(Math.max(done * 4 - 3, 0), 1)
+  ];
+  ['regC','regM','regY','regK'].forEach((id, k) => {
+    document.getElementById(id).style.flexGrow = parts[k];
+  });
+
+  form.querySelectorAll('label.opt').forEach(l => {
+    if (!scored) l.classList.toggle('picked', l.querySelector('input').checked);
+  });
+}
+
+form.addEventListener('change', refresh);
+
+checkBtn.addEventListener('click', () => {
+  scored = true;
+  let score = 0;
+  const misses = [];
+  const byTopic = {};
+
+  QUESTIONS.forEach((item, i) => {
+    const picked = form.querySelector('input[name="q' + i + '"]:checked');
+    const chosen = picked ? Number(picked.value) : null;
+    const labels = form.querySelectorAll('#q' + i + ' label.opt');
+
+    labels.forEach((label, j) => {
+      label.classList.remove('picked');
+      label.querySelector('input').disabled = true;
+      if (j === item.a){
+        label.classList.add('correct');
+        const tag = document.createElement('span');
+        tag.className = 'tag ok';
+        tag.textContent = 'correct';
+        label.appendChild(tag);
+      }
+      if (chosen === j && chosen !== item.a){
+        label.classList.add('wrong');
+        const tag = document.createElement('span');
+        tag.className = 'tag no';
+        tag.textContent = 'you chose';
+        label.appendChild(tag);
+      }
+    });
+
+    const ex = document.createElement('div');
+    ex.className = 'explain ' + (chosen === item.a ? 'ok' : 'no');
+    const lead = document.createElement('span');
+    lead.className = 'lead';
+    lead.textContent = chosen === item.a ? 'Right.' : (chosen === null ? 'Not answered.' : 'Not quite.');
+    ex.appendChild(lead);
+    ex.appendChild(document.createTextNode(item.note));
+    document.getElementById('q' + i).appendChild(ex);
+
+    if (!byTopic[item.topic]) byTopic[item.topic] = 0;
+    if (chosen === item.a){ score++; byTopic[item.topic]++; }
+    else misses.push({ item: item, chosen: chosen });
+  });
+
+  document.getElementById('scoreNum').textContent = score;
+
+  const clean = Object.keys(byTopic).filter(t => byTopic[t] === 2);
+  let verdict;
+  if (score === 20) verdict = 'Every one. You read the arguments, not just the headlines.';
+  else if (score >= 16) verdict = 'Strong. The reasoning is sticking.';
+  else if (score >= 11) verdict = 'You caught the stories. Some of the arguments slipped.';
+  else if (score >= 6) verdict = 'The events landed. The why behind them did not.';
+  else verdict = 'Worth a second pass through the opinion and explained pages.';
+  if (clean.length && score < 20){
+    verdict += ' Clean sweep on ' + clean.join(', ') + '.';
+  }
+  document.getElementById('verdict').textContent = verdict;
+
+  const compare = document.getElementById('compare');
+  if (previousScore !== null){
+    const diff = score - previousScore;
+    const move = diff > 0 ? 'up ' + diff : (diff < 0 ? 'down ' + Math.abs(diff) : 'level');
+    compare.textContent = 'Last attempt: ' + previousScore + ' out of 20. You are ' + move + ' this time.';
+    compare.style.display = 'block';
+  } else {
+    compare.style.display = 'none';
+  }
+  previousScore = score;
+
+  const review = document.getElementById('review');
+  review.innerHTML = '';
+  const sub = document.getElementById('reviewSub');
+
+  if (misses.length === 0){
+    document.getElementById('reviewHead').textContent = 'Nothing missed';
+    sub.textContent = '';
+    const ok = document.createElement('div');
+    ok.className = 'allright';
+    ok.textContent = 'All twenty correct. Scroll up if you want to reread the reasoning under each answer.';
+    review.appendChild(ok);
+  } else {
+    document.getElementById('reviewHead').textContent = 'What you missed';
+    sub.textContent = misses.length + (misses.length === 1 ? ' question' : ' questions') + ', with the answer and the reasoning behind it.';
+    misses.forEach(m => {
+      const box = document.createElement('div');
+      box.className = 'miss';
+
+      const qt = document.createElement('p');
+      qt.className = 'qt';
+      qt.textContent = m.item.topic + ', ' + m.item.day + ' — ' + m.item.q;
+      box.appendChild(qt);
+
+      const you = document.createElement('p');
+      you.className = 'you';
+      you.textContent = 'You chose: ' + (m.chosen === null ? 'nothing' : m.item.opts[m.chosen]);
+      box.appendChild(you);
+
+      const right = document.createElement('p');
+      right.className = 'right';
+      right.textContent = 'Answer: ' + m.item.opts[m.item.a];
+      box.appendChild(right);
+
+      const note = document.createElement('p');
+      note.className = 'note';
+      note.textContent = m.item.note;
+      box.appendChild(note);
+
+      review.appendChild(box);
+    });
+  }
+
+  result.classList.add('show');
+  checkBtn.disabled = true;
+  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+resetBtn.addEventListener('click', () => {
+  scored = false;
+  result.classList.remove('show');
+  shuffleAll();
+  build();
+  refresh();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+shuffleAll();
+build();
+refresh();
+</script>
+<script src="/current-affairs-paper/attempts.js"></script>
+</body>
+</html>
