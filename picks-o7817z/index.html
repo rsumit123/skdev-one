@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Furniture picks</title>
+<style>
+  :root {
+    --bg: #f6f1ea; --card: #fffdf9; --ink: #2b241d; --muted: #7a6d60; --line: #e6dccf;
+    --like: #2f7d4f; --like-bg: #e3f2e8; --dec: #a36a12; --dec-bg: #fbf0d9; --not: #a8392f; --not-bg: #f8e3e0;
+    --accent: #6b4a2e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+    padding: 10px 14px 0; padding-top: max(10px, env(safe-area-inset-top)); }
+  .bar { display: flex; align-items: center; gap: 8px; justify-content: space-between; max-width: 720px; margin: 0 auto; }
+  .who { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .who b { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .link-btn { background: none; border: 0; padding: 10px 4px; color: var(--accent); text-decoration: underline; font-size: 14px; min-height: 44px; }
+  .status { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .status.ok { color: var(--like); } .status.err { color: var(--not); }
+  nav { display: flex; max-width: 720px; margin: 6px auto 0; }
+  nav button { flex: 1; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 4px; min-height: 44px;
+    font-weight: 600; color: var(--muted); }
+  nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  nav .count { font-weight: 400; font-size: 13px; }
+  main { max-width: 720px; margin: 0 auto; padding: 14px 12px 40px; }
+  .grid { display: grid; gap: 14px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .pic { aspect-ratio: 750 / 650; background: #efe7dc; display: flex; align-items: center; justify-content: center; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph { padding: 16px; text-align: center; color: var(--muted); font-weight: 600; }
+  .ph small { display: block; font-weight: 400; font-size: 12px; margin-top: 4px; }
+  .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .name { font-weight: 700; font-size: 17px; margin: 0; }
+  .price { font-weight: 600; color: var(--accent); font-size: 14px; }
+  .desc { color: var(--muted); font-size: 14px; margin: 0; }
+  .shop { font-size: 14px; color: var(--accent); align-self: flex-start; padding: 6px 0; }
+  .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; padding-top: 8px; }
+  .choices button { min-height: 46px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-weight: 600; font-size: 15px; }
+  .choices button[data-v="L"][aria-pressed="true"] { background: var(--like); border-color: var(--like); color: #fff; }
+  .choices button[data-v="D"][aria-pressed="true"] { background: var(--dec); border-color: var(--dec); color: #fff; }
+  .choices button[data-v="N"][aria-pressed="true"] { background: var(--not); border-color: var(--not); color: #fff; }
+  .card.picked-L { border-color: var(--like); } .card.picked-D { border-color: var(--dec); } .card.picked-N { border-color: var(--not); }
+  h2 { font-size: 18px; margin: 18px 0 8px; } h2:first-child { margin-top: 4px; }
+  .hint { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+  .mini { display: grid; gap: 10px; }
+  .mini .row { display: flex; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+  .mini .thumb { width: 76px; flex: none; aspect-ratio: 750/650; border-radius: 8px; overflow: hidden; background: #efe7dc;
+    display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); text-align: center; }
+  .mini .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .mini .meta { min-width: 0; font-size: 14px; } .mini .meta b { display: block; font-size: 15px; }
+  .mini .meta span { color: var(--muted); }
+  .empty { color: var(--muted); font-size: 14px; background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 12px; }
+  .tablewrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { font-size: 13px; color: var(--muted); font-weight: 600; }
+  tr.cat td { background: #f3ece2; font-weight: 700; font-size: 13px; color: var(--muted); }
+  .chip { display: inline-block; min-width: 54px; text-align: center; border-radius: 6px; padding: 1px 6px; font-size: 13px; font-weight: 600; }
+  .chip.L { background: var(--like-bg); color: var(--like); } .chip.D { background: var(--dec-bg); color: var(--dec); }
+  .chip.N { background: var(--not-bg); color: var(--not); } .chip.none { color: #b9ad9f; }
+  .refresh { margin-top: 14px; }
+  .btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
+  .btn.ghost { background: none; color: var(--accent); }
+  dialog { border: 0; border-radius: 16px; padding: 20px; width: min(92vw, 380px); background: var(--card); color: var(--ink); }
+  dialog::backdrop { background: rgba(43,36,29,.45); }
+  dialog h3 { margin: 0 0 4px; font-size: 20px; }
+  dialog p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  dialog input { width: 100%; font: inherit; font-size: 17px; padding: 10px 12px; min-height: 46px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; }
+  .known { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+  .known button { min-height: 40px; padding: 0 12px; border-radius: 20px; border: 1.5px solid var(--line); background: #fff; }
+  .dlg-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+  .err-msg { color: var(--not); font-size: 13px; min-height: 18px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="who">Rating as <b id="who-name">…</b> <button class="link-btn" id="switch">Switch</button></div>
+    <div class="status" id="status" aria-live="polite"></div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-tab="sofa" aria-selected="true">Sofas <span class="count" id="count-sofa"></span></button>
+    <button role="tab" data-tab="bed" aria-selected="false">Beds <span class="count" id="count-bed"></span></button>
+    <button role="tab" data-tab="results" aria-selected="false">Results</button>
+  </nav>
+</header>
+<main id="main"></main>
+
+<dialog id="who-dlg">
+  <form method="dialog" id="who-form">
+    <h3>Who's rating?</h3>
+    <p>Your first name. Picks are saved under it, so use the same one each time.</p>
+    <input id="who-input" maxlength="30" autocomplete="given-name" autocapitalize="words" placeholder="First name" required>
+    <div class="known" id="known"></div>
+    <div class="err-msg" id="who-err"></div>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="who-cancel">Cancel</button>
+      <button type="submit" class="btn">Start rating</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const API = '/api/picks-o7817z';
+  const KEY = 'picks-o7817z:name';
+  const ITEMS = [
+    { id: 'kiki', cat: 'sofa', name: 'Sleepyhead Kiki 3+2', price: '₹29,924 for 3+2 on Flipkart', desc: 'Fabric set, 5 seats, slim arms. Fits the 10 x 12 room well.', link: 'https://www.pepperfry.com/product/kiki-sofa-32-in-graphite-grey-colour-2030108.html', img: '' },
+    { id: 'olympia', cat: 'sofa', name: 'Olympia wooden sofa', price: '₹29,999 (3-seater) + ₹24,999 (2-seater)', desc: 'Sheesham frame with slatted arms and loose cushions.', link: 'https://www.woodenstreet.com/product/olympia-3-seater-wooden-sofa-walnut-finish', img: 'https://images.woodenstreet.de/image/cache/data/wooden-sofa/olympia-wooden-sofa/walnut/updated/new-logo/3-750x650.jpg' },
+    { id: 'quartz', cat: 'sofa', name: 'Quartz wooden sofa', price: '₹29,999 for the 2-seater', desc: 'Sheesham frame, straight lines, dark walnut finish.', link: 'https://www.woodenstreet.com/product/quartz-2-seater-wooden-sofa-walnut', img: 'https://images.woodenstreet.de/image/cache/data/wooden-sofa/quartz-wooden-sofa/walnut/updated/updated/new-logo/7-750x650.jpg' },
+    { id: 'winster', cat: 'sofa', name: 'Winster 3+1+1', price: '₹76,999 for the set (3-seater ₹36,999)', desc: 'Sheesham with built-in side shelves.', link: 'https://www.woodenstreet.com/product/winster-3-seater-sofa-walnut-finish', img: 'https://images.woodenstreet.de/image/cache/data/wooden-sofa/winster-wooden-sofa-revised/revised/walnut/updated/new-logo/3-seater/1-750x650.jpg' },
+    { id: 'marriott', cat: 'sofa', name: 'Marriott 3+1+1', price: '₹89,999 for the set (3-seater ₹42,999)', desc: 'Sheesham, carved arm panels, teal cushions.', link: 'https://www.woodenstreet.com/product/marriott-3-seater-wooden-sofa-honey-teal-aqua-marine', img: 'https://images.woodenstreet.de/image/cache/data/wooden-sofa/marriott-1-seater-wooden-sofa-honey-teal-aqua-marine/honey-finish/new-logo/2-seater/2-seater/1-750x650.jpg' },
+    { id: 'astonishing', cat: 'sofa', name: 'Casacraft Astonishing', price: '₹32,999 for the 3-seater on Pepperfry', desc: 'Curvy fabric sofa on thin legs, modern look.', link: '', img: '' },
+    { id: 'petra', cat: 'sofa', name: 'Woodsworth Petra', price: '₹52,999 for the 3-seater on Pepperfry', desc: 'Sheesham frame with wide wooden arms.', link: '', img: '' },
+    { id: 'kairav', cat: 'sofa', name: 'Kairav 3+1+1', price: '₹1,26,999 for the set', desc: 'Wood frame, plush sage-green upholstery.', link: 'https://www.woodenstreet.com/product/kairav-modern-3-1-1-wooden-sofa-set-with-premium-upholstery-sage-green', img: 'https://images.woodenstreet.de/image/cache/data/kairav sofa/sage green/20-750x650.jpg' },
+    { id: 'vedic', cat: 'sofa', name: 'Vedic 3+1+1', price: '₹1,24,999 for the set', desc: 'Sheesham with cane and brass details.', link: 'https://www.woodenstreet.com/product/vedic-3-1-1-wooden-sofa-set-with-cane-and-brass-detail-teak-finish-jade-ivory', img: 'https://images.woodenstreet.de/image/cache/data/fabric-sofa/Mellisa-fabric-sofa/new-logo/teak/New Looks /1313132213322-750x650.jpg' },
+    { id: 'varnik', cat: 'sofa', name: 'Varnik 3+1+1', price: '₹1,34,999 for the set', desc: 'Wood frame with cane side panels.', link: 'https://www.woodenstreet.com/product/varnik-3-1-1-ash-wood-sofa-set-with-cane-accents-teak-finish-cottage-ivory', img: 'https://images.woodenstreet.de/image/cache/data/Varnik Wooden sofa/Cottage ivory 3 1 1/new 3d /Varnik-New/3 1 1/1-750x650.jpg' },
+    { id: 'solace', cat: 'sofa', name: 'Solace L-shape', price: '₹79,999, 4 seats', desc: 'Sheesham base, grey fabric, corner layout.', link: 'https://www.woodenstreet.com/product/solace-l-shape-left-aligned-4-seater-sheesham-wood-sofa-walnut-finish-warm-grey', img: 'https://images.woodenstreet.de/image/cache/data/Solace Sofas/L-Shape Sofa/Left-Aligned/Warm-Grey/Walnut Finish/1-750x650.jpg' },
+    { id: 'walken', cat: 'bed', name: 'Walken box bed', price: '₹49,999 queen, ₹52,999 king', desc: 'Sheesham, simple panel headboard, box storage.', link: '', img: '' },
+    { id: 'adolph', cat: 'bed', name: 'Adolph box bed', price: '₹49,999 king', desc: 'Sheesham in walnut finish, box storage.', link: '', img: '' },
+    { id: 'lotus', cat: 'bed', name: 'Lotus bed', price: '₹57,999 queen with box storage', desc: 'Sheesham with cane and brass details.', link: '', img: '' },
+    { id: 'brixton', cat: 'bed', name: 'Brixton box bed', price: '₹35,999 king', desc: 'Sheesham, ribbed panel headboard and sides.', link: 'https://www.woodenstreet.com/product/brixton-sheesham-wood-bed-with-box-storage-king-size-honey-finish', img: 'https://images.woodenstreet.de/image/cache/data/bed-with-storage/brixton-sheesham-wood-bed-with-storage-drawers-king-size-honey-finish/Brixton Bed/Honey Finish/New/11111-750x650.jpg' },
+    { id: 'wildon', cat: 'bed', name: 'Wildon bed', price: '₹57,999 king with drawers', desc: 'Sheesham, cushioned headboard with a shelf.', link: 'https://www.woodenstreet.com/product/wildon-premium-sheesham-wood-bed-with-cushioned-headboard-and-drawer-storage-king-size-teak-finish', img: 'https://images.woodenstreet.de/image/cache/data/WILDON-BED/Teak Finish Drawer Storage/New Looks /1-750x650.jpg' },
+    { id: 'iransh', cat: 'bed', name: 'Iransh bed', price: '₹89,999 king with 2 bedside tables', desc: 'Sheesham, green velvet headboard, drawers.', link: 'https://www.woodenstreet.com/product/iransh-premium-sheesham-wood-bed-with-velvet-headboard-drawer-storage-and-2-bedside-tables-king-size-dark-olive-green', img: 'https://images.woodenstreet.de/image/cache/data/Iransh Bed/King -size/Olive green/1-750x650.jpg' },
+    { id: 'kesarth', cat: 'bed', name: 'Kesarth fabric bed', price: '₹63,499 king with storage', desc: 'Tall printed fabric headboard.', link: 'https://www.woodenstreet.com/product/kesarth-luxe-upholstered-bed-with-high-rise-headboard-storage-queen-king-persian-plum', img: 'https://images.woodenstreet.de/image/cache/data/Eminence-Beds/Persian Plump/NEW 3D IMG/5-750x650.jpg' },
+    { id: 'andreas', cat: 'bed', name: 'Andreas fabric bed', price: '₹38,999 king, no storage', desc: 'Soft curved headboard on legs.', link: 'https://www.woodenstreet.com/product/andreas-premium-fabric-bed-with-curved-headboard-without-storage-king-size-glacier-grey', img: 'https://images.woodenstreet.de/image/cache/data/Andreas fabric bed/light grey/King/new 3d/210-750x650.jpg' },
+    { id: 'orren', cat: 'bed', name: 'Orren box bed', price: '₹39,499 king', desc: 'Engineered wood with patterned panels.', link: 'https://www.woodenstreet.com/product/orren-engineered-wood-bed-with-laminated-textured-headboard-footboard-with-box-storage-king-size-patchwork-multi', img: 'https://images.woodenstreet.de/image/cache/data/Orren Bed/Patchwork Multi/King/501-750x650.jpg' },
+    { id: 'clemency', cat: 'bed', name: 'Clemency box bed', price: '₹14,499 king', desc: 'Plain walnut finish, box storage. Budget pick.', link: 'https://www.woodenstreet.com/product/clemency-bed-with-box-storage-king-size-columbian-walnut-finish', img: 'https://images.woodenstreet.de/image/cache/data/bed-with-storage/clemency-bed-with-box-storage/king-size/new-logo/1027-750x650.jpg' },
+  ];
+  const LABEL = { L: 'Like', D: 'Decent', N: 'Not like' };
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, kids = []) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v);
+    }
+    for (const c of [].concat(kids)) if (c) n.append(c);
+    return n;
+  };
+
+  let me = localStorage.getItem(KEY) || '';
+  let mine = {};          // my picks, source of truth while I'm tapping
+  let everyone = {};      // last server copy
+  let tab = 'sofa';
+  let dirty = false, inFlight = false, timer = null, loaded = false;
+
+  // ---------------------------------------------------------------- server
+  const findKey = (all, name) => Object.keys(all).find((k) => k.toLowerCase() === name.toLowerCase());
+
+  async function load() {
+    const res = await fetch(API, { cache: 'no-store' });
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.status);
+    everyone = (await res.json()).picks || {};
+    loaded = true;
+    return everyone;
+  }
+
+  function setStatus(text, cls = '') {
+    const s = $('status');
+    s.textContent = text;
+    s.className = 'status ' + cls;
+  }
+
+  function scheduleSave() {
+    dirty = true;
+    setStatus('Saving…');
+    clearTimeout(timer);
+    timer = setTimeout(flush, 300);
+  }
+
+  async function flush() {
+    if (inFlight || !dirty) return;
+    inFlight = true; dirty = false;
+    if (!loaded) {
+      // Never overwrite saved picks we haven't seen: merge them in first.
+      try { await load(); const k = findKey(everyone, me); if (k) mine = { ...everyone[k], ...mine }; counts(); if (tab !== 'results') render(); }
+      catch { dirty = true; inFlight = false; setStatus("Couldn't save – tap to retry", 'err'); return; }
+    }
+    const body = JSON.stringify({ name: me, picks: mine });
+    try {
+      const res = await fetch(API, { method: 'PUT', headers: { 'content-type': 'application/json' }, body });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error || 'HTTP ' + res.status);
+      everyone = out.picks || everyone;
+      if (out.name && out.name !== me) { me = out.name; localStorage.setItem(KEY, me); $('who-name').textContent = me; }
+      if (!dirty) setStatus('Saved', 'ok');
+    } catch (err) {
+      dirty = true;
+      setStatus("Couldn't save – tap to retry", 'err');
+      console.error(err);
+    } finally {
+      inFlight = false;
+      if (dirty && !$('status').classList.contains('err')) flush();
+    }
+  }
+  $('status').addEventListener('click', () => { if ($('status').classList.contains('err')) { setStatus('Saving…'); flush(); } });
+
+  // ---------------------------------------------------------------- render
+  function picture(item, cls) {
+    const wrap = el('div', { class: cls });
+    const placeholder = () => el('div', { class: 'ph' }, [item.name, cls === 'pic' ? el('small', { text: 'No picture' }) : null]);
+    if (!item.img) { wrap.append(placeholder()); return wrap; }
+    const img = el('img', { src: encodeURI(item.img), alt: item.name, loading: 'lazy', referrerpolicy: 'no-referrer' });
+    img.addEventListener('error', () => { wrap.replaceChildren(placeholder()); });
+    wrap.append(img);
+    return wrap;
+  }
+
+  function card(item) {
+    const v = mine[item.id];
+    const c = el('article', { class: 'card' + (v ? ' picked-' + v : '') });
+    const buttons = ['L', 'D', 'N'].map((code) => el('button', {
+      type: 'button', 'data-v': code, 'aria-pressed': String(v === code), text: LABEL[code],
+      onclick: () => {
+        if (mine[item.id] === code) delete mine[item.id]; else mine[item.id] = code;
+        c.replaceWith(card(item));
+        counts();
+        scheduleSave();
+      },
+    }));
+    c.append(
+      picture(item, 'pic'),
+      el('div', { class: 'body' }, [
+        el('h3', { class: 'name', text: item.name }),
+        el('div', { class: 'price', text: item.price }),
+        el('p', { class: 'desc', text: item.desc }),
+        item.link ? el('a', { class: 'shop', href: item.link, target: '_blank', rel: 'noopener noreferrer', text: 'View in shop ↗' }) : null,
+        el('div', { class: 'choices', role: 'group', 'aria-label': 'Rate ' + item.name }, buttons),
+      ]),
+    );
+    return c;
+  }
+
+  function counts() {
+    for (const cat of ['sofa', 'bed']) {
+      const all = ITEMS.filter((i) => i.cat === cat);
+      $('count-' + cat).textContent = `${all.filter((i) => mine[i.id]).length}/${all.length}`;
+    }
+  }
+
+  function miniRow(item, note) {
+    return el('div', { class: 'row' }, [
+      picture(item, 'thumb'),
+      el('div', { class: 'meta' }, [el('b', { text: item.name }), el('span', { text: note })]),
+    ]);
+  }
+
+  function renderResults(all, loading) {
+    const main = $('main');
+    main.replaceChildren();
+    // My unsaved taps win over the server copy.
+    const data = { ...all };
+    if (me) { const k = findKey(data, me); if (k) delete data[k]; data[me] = mine; }
+    const people = Object.keys(data).filter((p) => Object.keys(data[p]).length);
+    const two = people.length === 2;
+    const ratedByAll = (i) => people.length >= 2 && people.every((p) => data[p][i.id]);
+
+    const both = ITEMS.filter((i) => ratedByAll(i) && people.every((p) => data[p][i.id] === 'L'));
+    const second = ITEMS.filter((i) => ratedByAll(i)
+      && people.every((p) => data[p][i.id] !== 'N')
+      && people.some((p) => data[p][i.id] === 'L')
+      && people.some((p) => data[p][i.id] === 'D'));
+
+    main.append(el('h2', { text: two || people.length < 2 ? 'You both like' : 'Everyone likes' }));
+    if (loading) main.append(el('div', { class: 'empty', text: 'Loading…' }));
+    else if (people.length < 2) main.append(el('div', { class: 'empty', text: people.length ? `Only ${people[0]} has rated so far.` : 'Nobody has rated yet.' }));
+    else if (!both.length) main.append(el('div', { class: 'empty', text: 'No shared likes yet.' }));
+    else main.append(el('div', { class: 'mini' }, both.map((i) => miniRow(i, i.price))));
+
+    main.append(el('h2', { text: 'Worth a second look' }));
+    main.append(el('p', { class: 'hint', text: two ? 'One of you likes it, the other finds it decent.' : 'Liked by some, decent for the rest.' }));
+    if (!loading && people.length >= 2) {
+      if (!second.length) main.append(el('div', { class: 'empty', text: 'Nothing here yet.' }));
+      else main.append(el('div', { class: 'mini' }, second.map((i) => miniRow(i,
+        people.map((p) => `${p}: ${LABEL[data[p][i.id]]}`).join(' · ')))));
+    }
+
+    main.append(el('h2', { text: 'Everyone’s picks' }));
+    if (people.length) {
+      const head = el('tr', {}, [el('th', { text: 'Design' }), ...people.map((p) => el('th', { text: p }))]);
+      const rows = [];
+      for (const [cat, title] of [['sofa', 'Sofas'], ['bed', 'Beds']]) {
+        rows.push(el('tr', { class: 'cat' }, [el('td', { colspan: String(people.length + 1), text: title })]));
+        for (const i of ITEMS.filter((x) => x.cat === cat)) {
+          rows.push(el('tr', {}, [el('td', { text: i.name }), ...people.map((p) => {
+            const v = data[p][i.id];
+            return el('td', {}, [el('span', { class: 'chip ' + (v || 'none'), text: v ? LABEL[v] : '–' })]);
+          })]));
+        }
+      }
+      main.append(el('div', { class: 'tablewrap' }, [el('table', {}, [el('thead', {}, [head]), el('tbody', {}, rows)])]));
+    } else if (!loading) main.append(el('div', { class: 'empty', text: 'No picks yet.' }));
+
+    main.append(el('div', { class: 'refresh' }, [el('button', { class: 'btn ghost', type: 'button', text: 'Refresh', onclick: openResults })]));
+  }
+
+  async function openResults() {
+    renderResults(everyone, true);
+    try {
+      await load();
+      if (tab === 'results') renderResults(everyone, false);
+    } catch (err) {
+      if (tab === 'results') { renderResults(everyone, false); setStatus("Couldn't load results", 'err'); }
+    }
+  }
+
+  function render() {
+    document.querySelectorAll('nav button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    if (tab === 'results') return openResults();
+    const main = $('main');
+    main.replaceChildren(el('div', { class: 'grid' }, ITEMS.filter((i) => i.cat === tab).map(card)));
+  }
+
+  document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => {
+    tab = b.dataset.tab; render(); window.scrollTo(0, 0);
+  }));
+
+  // ---------------------------------------------------------------- who
+  const dlg = $('who-dlg');
+  function askName(canCancel) {
+    $('who-input').value = '';
+    $('who-err').textContent = '';
+    $('who-cancel').hidden = !canCancel;
+    const known = $('known');
+    known.replaceChildren(...Object.keys(everyone).filter((n) => !me || n.toLowerCase() !== me.toLowerCase())
+      .map((n) => el('button', { type: 'button', text: n, onclick: () => { $('who-input').value = n; } })));
+    dlg.showModal();
+    $('who-input').focus();
+  }
+  $('who-cancel').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('cancel', (e) => { if ($('who-cancel').hidden) e.preventDefault(); });
+  $('who-form').addEventListener('submit', (e) => {
+    const name = $('who-input').value.replace(/\s+/g, ' ').trim().slice(0, 30);
+    if (!name) { e.preventDefault(); $('who-err').textContent = 'Please type a name.'; return; }
+    const k = findKey(everyone, name);
+    if (!k && Object.keys(everyone).length >= 6) { e.preventDefault(); $('who-err').textContent = 'Already 6 people – pick one of the names above.'; return; }
+    setMe(k || name);
+  });
+  $('switch').addEventListener('click', () => { if (dirty || inFlight) flush(); askName(true); });
+
+  function setMe(name) {
+    me = name;
+    localStorage.setItem(KEY, me);
+    $('who-name').textContent = me;
+    const k = findKey(everyone, me);
+    mine = k ? { ...everyone[k] } : {};
+    setStatus('');
+    counts();
+    render();
+  }
+
+  // ---------------------------------------------------------------- start
+  (async () => {
+    $('who-name').textContent = me || '…';
+    counts(); render();
+    try { await load(); } catch (err) { setStatus("Couldn't reach the server", 'err'); }
+    if (me) setMe(findKey(everyone, me) || me); else askName(false);
+  })();
+})();
+</script>
+</body>
+</html>
