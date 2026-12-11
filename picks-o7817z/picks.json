@@ -1,8 +1,4 @@
 {
-  "Puja": {
-    "kairav": "L",
-    "adolph": "L"
-  },
   "Sumit": {
     "kiki": "L",
     "marriott": "L",
@@ -10,5 +6,10 @@
     "solace": "L",
     "iransh": "L",
     "orren": "L"
+  },
+  "Puja": {
+    "kairav": "L",
+    "adolph": "L",
+    "wildon": "L"
   }
 }
