@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Current affairs quiz — 7 to 13 December 2026</title>
+<style>
+  :root{ color-scheme: only light; }
+  *{box-sizing:border-box}
+  html{background:#F7F6F2}
+  body{
+    margin:0;padding:0;
+    background:#F7F6F2;
+    color:#1C222C;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .registration{position:sticky;top:0;z-index:20;display:flex;height:6px;background:#D8D5CC}
+  .registration span{height:100%;transition:flex-grow .35s ease}
+  .reg-c{background:#0E7C9B}
+  .reg-m{background:#B32570}
+  .reg-y{background:#C9971B}
+  .reg-k{background:#1C222C}
+
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px 96px}
+
+  header{padding:50px 0 32px;border-bottom:1px solid #D8D5CC}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;font-size:40px;line-height:1.12;
+    margin:0 0 14px;letter-spacing:-0.01em;color:#1C222C;
+  }
+  .standfirst{color:#5A6472;font-size:15px;margin:0;max-width:54ch}
+  .meta{margin-top:20px;font-size:13px;color:#5A6472}
+
+  .progress{
+    position:sticky;top:6px;z-index:19;
+    background:rgba(247,246,242,.95);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid #D8D5CC;
+    padding:11px 0;margin-bottom:6px;
+    font-size:13px;color:#5A6472;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+
+  .q{padding:32px 0;border-bottom:1px solid #D8D5CC}
+  .q-head{display:flex;gap:12px;align-items:baseline;margin-bottom:12px;flex-wrap:wrap}
+  .folio{font-family:Georgia,serif;font-size:14px;color:#5A6472;min-width:26px}
+  .dateline{font-size:11px;color:#FFFFFF;background:#5A6472;padding:2px 7px;border-radius:2px}
+  .topic{font-size:12px;color:#5A6472}
+  .context{
+    font-size:14px;color:#5A6472;margin:0 0 14px;
+    padding-left:14px;border-left:2px solid #D8D5CC;max-width:60ch;
+  }
+  .prompt{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:19px;line-height:1.45;margin:0 0 18px;color:#1C222C;
+  }
+  .opts{display:grid;gap:8px}
+  label.opt{
+    display:flex;gap:12px;align-items:flex-start;
+    background:#FFFFFF;color:#1C222C;
+    border:1px solid #D8D5CC;
+    border-radius:4px;padding:13px 15px;cursor:pointer;
+    transition:background .12s ease,border-color .12s ease;
+    font-size:15px;
+  }
+  label.opt:hover{background:#EFEDE6}
+  label.opt input{margin:3px 0 0;accent-color:#0E7C9B;flex:none}
+  label.opt:focus-within{outline:2px solid #0E7C9B;outline-offset:2px}
+  label.opt.picked{border-color:#0E7C9B;background:#EFEDE6}
+  label.opt.correct{border-color:#1F7A55;border-width:2px}
+  label.opt.wrong{border-color:#B23A35;border-width:2px}
+  .tag{margin-left:auto;font-size:12px;flex:none;padding-left:10px}
+  .tag.ok{color:#1F7A55}
+  .tag.no{color:#B23A35}
+
+  .explain{
+    margin-top:12px;padding:12px 15px;background:#FFFFFF;
+    border:1px solid #D8D5CC;border-left:3px solid #1F7A55;
+    border-radius:0 4px 4px 0;font-size:14px;color:#1C222C;
+  }
+  .explain.no{border-left-color:#B23A35}
+  .explain .lead{font-weight:600;margin-right:6px}
+  .explain.ok .lead{color:#1F7A55}
+  .explain.no .lead{color:#B23A35}
+  .actions{
+    position:fixed;left:0;right:0;bottom:0;z-index:25;
+    background:rgba(247,246,242,.97);border-top:1px solid #D8D5CC;
+    padding:14px 20px;display:flex;gap:12px;justify-content:center;align-items:center;
+    backdrop-filter:blur(6px);
+  }
+  button{
+    font:inherit;font-size:15px;border-radius:4px;cursor:pointer;
+    padding:11px 22px;border:1px solid #D8D5CC;background:#FFFFFF;color:#1C222C;
+  }
+  button.primary{background:#1C222C;color:#FFFFFF;border-color:#1C222C}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button:focus-visible{outline:2px solid #0E7C9B;outline-offset:2px}
+
+  .result{display:none;padding:38px 0 10px;border-bottom:1px solid #D8D5CC}
+  .result.show{display:block}
+  .score{font-family:Georgia,serif;font-size:64px;line-height:1;margin:0;color:#1C222C}
+  .score small{font-size:26px;color:#5A6472}
+  .verdict{margin:12px 0 0;color:#5A6472;font-size:15px}
+  .compare{
+    margin-top:18px;padding:12px 15px;border-left:3px solid #C9971B;
+    background:#FFFFFF;font-size:14px;color:#1C222C;
+  }
+  .review-head{font-family:Georgia,serif;font-size:22px;margin:36px 0 6px;font-weight:400;color:#1C222C}
+  .review-sub{color:#5A6472;font-size:14px;margin:0 0 18px}
+  .miss{
+    border-left:3px solid #B23A35;background:#FFFFFF;border-top:1px solid #D8D5CC;
+    border-right:1px solid #D8D5CC;border-bottom:1px solid #D8D5CC;
+    padding:14px 16px;margin-bottom:12px;font-size:14px;border-radius:0 4px 4px 0;
+  }
+  .miss p{margin:0 0 7px}
+  .miss .qt{font-family:Georgia,serif;font-size:16px;color:#1C222C}
+  .miss .you{color:#B23A35}
+  .miss .right{color:#1F7A55}
+  .miss .note{color:#5A6472;font-size:13px;margin:0}
+  .allright{
+    border-left:3px solid #1F7A55;background:#FFFFFF;
+    border-top:1px solid #D8D5CC;border-right:1px solid #D8D5CC;border-bottom:1px solid #D8D5CC;
+    padding:14px 16px;font-size:14px;border-radius:0 4px 4px 0;color:#1C222C;
+  }
+
+  @media (max-width:560px){
+    h1{font-size:31px}
+    .prompt{font-size:17px}
+    .score{font-size:52px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (forced-colors:active){
+    label.opt{border:1px solid currentColor}
+    label.opt.correct,label.opt.wrong{border-width:3px}
+  }
+</style>
+</head>
+<body>
+
+<div class="registration" aria-hidden="true">
+  <span class="reg-c" id="regC" style="flex-grow:0"></span>
+  <span class="reg-m" id="regM" style="flex-grow:0"></span>
+  <span class="reg-y" id="regY" style="flex-grow:0"></span>
+  <span class="reg-k" id="regK" style="flex-grow:0"></span>
+</div>
+
+<div class="wrap">
+
+<header>
+  <h1>Current affairs: the week of 7 to 13 December</h1>
+  <p class="standfirst">Ten topics, two questions each. Every question sets up its own background first, so you can reason your way through even if you missed the story when it ran.</p>
+  <p class="meta">One answer each. Nothing is scored until you check. After that, every question shows why the right answer is right.</p>
+</header>
+
+<div class="progress">
+  <span id="counter">0 of 20 answered</span>
+  <span id="lastScore"></span>
+</div>
+
+<form id="quiz"></form>
+
+<section class="result" id="result" aria-live="polite">
+  <p class="score"><span id="scoreNum">0</span><small> / 20</small></p>
+  <p class="verdict" id="verdict"></p>
+  <div class="compare" id="compare" style="display:none"></div>
+  <h2 class="review-head" id="reviewHead">What you missed</h2>
+  <p class="review-sub" id="reviewSub"></p>
+  <div id="review"></div>
+</section>
+
+</div>
+
+<div class="actions">
+  <button type="button" class="primary" id="check" disabled>Check answers</button>
+  <button type="button" id="reset">Start over</button>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    day: "Dec 10", topic: "Canada and trade deals",
+    ctx: "India and Canada are close to finishing talks on a trade deal (CEPA) after ties collapsed in 2023 over the Nijjar killing.",
+    q: "What is India asking Canada to commit as part of the deal?",
+    opts: [
+      "Easier visas for Canadian students coming to India",
+      "$100 billion of long-term investment in India",
+      "Duty-free entry for Canadian pulses and energy",
+      "A target of C$70 billion in bilateral trade by 2030"
+    ],
+    a: 1,
+    note: "India wants $100 billion of long-term Canadian investment. Opening up to Canadian pulses and energy is what India would give in return. The C$70 billion figure is the 2030 trade target Modi mentioned in Toronto, and India wants easier visas for its own people, not Canada's."
+  },
+  {
+    day: "Dec 13", topic: "Canada and trade deals",
+    ctx: "Just before the India–EU trade deal is signed in Brussels on December 16, the EU approved two shipbreaking yards at Alang in Gujarat.",
+    q: "What made this approval a first?",
+    opts: [
+      "The first EU-approved yards anywhere outside the OECD",
+      "The first time the EU approved any yard in South Asia",
+      "The first yards approved under the EU's carbon border tax",
+      "The first Indian facilities cleared under the EU trade deal"
+    ],
+    a: 0,
+    note: "Of the 41 yards on the EU list, 30 are in the EU, Norway and the UK, 10 in Turkey and 1 in the US. All are OECD members, so Alang is the first outside it. The carbon border tax is part of why India wants steel scrap, but it isn't the approval route."
+  },
+  {
+    day: "Dec 13", topic: "Delimitation in force",
+    ctx: "President Murmu gave her assent to the delimitation and women's quota laws on Saturday after enough states ratified the amendment.",
+    q: "How many states ratified it, and what was special about them?",
+    opts: [
+      "28 states, every state in the country",
+      "14 states, every one of them NDA-ruled",
+      "14 states, including Kerala and Tamil Nadu",
+      "22 states, the NDA's plus Tamil Nadu and Andhra"
+    ],
+    a: 1,
+    note: "Exactly 14 of 28 states, the minimum needed, ratified it, and all were NDA-ruled. Kerala voted against it, and Tamil Nadu, Karnataka and Telangana never took it up. Andhra Pradesh, which is NDA-ruled, was among the first to ratify. The 22 figure is the number of NDA-ruled states."
+  },
+  {
+    day: "Dec 13", topic: "Delimitation in force",
+    ctx: "The next step is a Delimitation Commission to redraw Lok Sabha and Assembly seats before the 2029 election.",
+    q: "Who will chair the commission, and which census will it use?",
+    opts: [
+      "The Chief Election Commissioner, using the 2011 Census",
+      "A former Supreme Court judge, using the new 2027 Census",
+      "A current or former Supreme Court judge, using the 2011 Census",
+      "A retired High Court chief justice, using the frozen 1971 Census"
+    ],
+    a: 2,
+    note: "The Delimitation Act names a current or former Supreme Court judge as chair, with the CEC or an Election Commissioner and the state election commissioner as members. It uses the latest census available when the Act begins, which is 2011. The 1971 Census is what state shares were frozen on until now."
+  },
+  {
+    day: "Dec 11", topic: "Madurai hill",
+    ctx: "The Supreme Court ruled on the dargah on Thiruparankundram hill, near the deepathoon (the stone lamp pillar) at the heart of the lamp dispute.",
+    q: "What did the court decide about the dargah's flag?",
+    opts: [
+      "It can fly on the tree, since the tree is 38 metres away",
+      "It can't go on the tree near the pillar, only inside the dargah",
+      "It is banned everywhere on the hill for as long as the Urs festival lasts",
+      "It can stay up only if the Urs festival is cancelled"
+    ],
+    a: 1,
+    note: "The court allowed Urs but barred the flag from the tree near the deepathoon. The ASI measured that tree at 38 metres from the pillar. The flag can go up inside the dargah's own premises instead."
+  },
+  {
+    day: "Dec 11", topic: "Madurai hill",
+    ctx: "Alongside its ruling on the flag, the Supreme Court set other conditions for the dargah's annual festival on the hill.",
+    q: "Which of these did the court ban?",
+    opts: [
+      "Animal sacrifice and cooking on the hill",
+      "The Urs festival itself, for this year only",
+      "Any lamp lit at the deepathoon during Urs",
+      "Visitors to the dargah after sunset"
+    ],
+    a: 0,
+    note: "The court banned animal sacrifice and cooking on the hill but allowed the Urs festival to go ahead. The lamp at the deepathoon was the separate dispute that put the Vijay government at risk of contempt."
+  },
+  {
+    day: "Dec 13", topic: "Opinion pages",
+    ctx: "SY Quraishi argued that gerrymandering must be stopped before delimitation begins, and proposed four reforms.",
+    q: "What weakness did he point out in how the commission is made up?",
+    opts: [
+      "It has no members from opposition-ruled states at all",
+      "It must report to Parliament before its orders take effect",
+      "Its one judge can be outvoted by the CEC and the state commissioner",
+      "It can't redraw any seats in the states that refused to ratify the bill"
+    ],
+    a: 2,
+    note: "Quraishi says the commission has only one judicial member, appointed by the government, who can be outvoted by the other two. He wants five members with a judicial majority. In fact courts can't review its orders and Parliament can't change them, which is why he says the safeguards have to come first."
+  },
+  {
+    day: "Dec 13", topic: "Opinion pages",
+    ctx: "Coomi Kapoor wrote that nobody won the delimitation fight, but saved most of her criticism for the Congress.",
+    q: "What does she say Congress got wrong?",
+    opts: [
+      "It was complacent after April and misread the numbers",
+      "It agreed to the 50% seat increase without putting up any fight",
+      "It voted with the government on the women's quota",
+      "It refused to talk to the DMK until after the vote"
+    ],
+    a: 0,
+    note: "Kapoor says the April defeat lulled Congress into complacency. KC Venugopal believed the party had the numbers until the vote itself. The DMK's switch and the TMC split cost the opposition 42 votes. A separate piece described Congress's unreturned calls to the DMK, but she blames overconfidence."
+  },
+  {
+    day: "Dec 12", topic: "Money matters",
+    ctx: "Reliance agreed to pay the government to end a dispute that had run for 13 years.",
+    q: "What was the dispute, and how was it settled?",
+    opts: [
+      "Telecom spectrum dues, settled by the DoT",
+      "KG-D6 gas, settled through court-backed mediation",
+      "KG-D6 gas, settled by an international arbitration tribunal",
+      "Jio tower assets, settled through arbitration"
+    ],
+    a: 1,
+    note: "Reliance will pay ₹16,371 crore to settle the KG-D6 gas dispute. The deal came through mediation backed by the Supreme Court, not a tribunal or arbitration award."
+  },
+  {
+    day: "Dec 9", topic: "Money matters",
+    ctx: "The government stepped in to release bulk Scotch whisky stuck at Indian ports.",
+    q: "What was the problem?",
+    opts: [
+      "The UK deal hadn't yet come into force at the ports",
+      "Customs had reclassified it so it attracted 162% duty, not 75%",
+      "Importers had paid the 75% duty but labelled it as bottled",
+      "Customs wanted lab tests to prove the whisky was actually Scotch"
+    ],
+    a: 1,
+    note: "Customs reclassified bulk Scotch so that it attracted 162% duty, against the 75% agreed in the UK trade deal. The government then eased its release."
+  },
+  {
+    day: "Dec 13", topic: "Sport",
+    ctx: "South Africa declared on the last day of the women's Test and set India 178 to win in 28 overs.",
+    q: "How did it end?",
+    opts: [
+      "India won the Test with Harmanpreet's unbeaten fifty",
+      "India were bowled out for 103 and lost",
+      "Rain stopped play with India well placed",
+      "India slipped to 103/6 and hung on for a draw"
+    ],
+    a: 3,
+    note: "India went for the runs, but Mlaba took three wickets and they ended at 103/6 in 27.3 overs. Harmanpreet and Sneh Rana batted out the last overs. Harmanpreet's century came earlier, in India's first innings."
+  },
+  {
+    day: "Dec 12", topic: "Tech and AI",
+    ctx: "Microsoft's President Brad Smith set out a set of AI regulation proposals, saying AI is 'slipping beyond our control'.",
+    q: "What is his main proposal?",
+    opts: [
+      "Letting AI companies certify their own models",
+      "A global treaty banning the most advanced models",
+      "Mandatory government testing of advanced models before release",
+      "Forcing all the big AI labs to share their model source code openly"
+    ],
+    a: 2,
+    note: "Smith wants governments to evaluate advanced AI models before release, and to keep some capabilities out of private hands. He argued self-regulation alone won't work because of competitive pressure."
+  },
+  {
+    day: "Dec 13", topic: "Tech and AI",
+    ctx: "The government clarified how SIM binding for messaging apps like WhatsApp will work from January 1, 2027.",
+    q: "What happens to people already using these apps?",
+    opts: [
+      "They must re-register by hand before January 1",
+      "They are exempt from SIM binding permanently",
+      "They are covered through automated checks",
+      "Their accounts are cut off until they verify in person"
+    ],
+    a: 2,
+    note: "New users must register with SIM binding. Accounts that exist on December 31 will be covered through automated verification. Those who fail will get time to comply before access is gradually restricted."
+  },
+  {
+    day: "Dec 12", topic: "World",
+    ctx: "Israel's Knesset voted on Gadi Eisenkot's government, which replaces Benjamin Netanyahu's.",
+    q: "How did the confidence vote go?",
+    opts: [
+      "Eisenkot won 58 to 50",
+      "Eisenkot won 61 to 59",
+      "Eisenkot lost, and fresh elections were called",
+      "Netanyahu survived 60 to 58"
+    ],
+    a: 0,
+    note: "Eisenkot ousted Netanyahu 58 to 50. Trump has since invited him to the White House as both sides try to repair ties."
+  },
+  {
+    day: "Dec 7", topic: "World",
+    ctx: "The US Army executed Fort Hood shooter Nidal Hasan by firing squad.",
+    q: "What made it historic?",
+    opts: [
+      "The Army's first execution since 1961",
+      "The first US execution by firing squad",
+      "The first execution ever under the military's own code",
+      "The first execution in Texas since 1961"
+    ],
+    a: 0,
+    note: "It was the US Army's first execution since 1961. Firing squads have been used in some US states before, so it wasn't the first in the country."
+  },
+  {
+    day: "Dec 13", topic: "Politics",
+    ctx: "UP Congress in-charge Rajendra Pal Gautam praised Jinnah at Rahul Gandhi's Mathura rally, and Shah and Yogi said Congress 'must be punished'.",
+    q: "How did Gautam explain the remark in his second apology?",
+    opts: [
+      "He said the video of his speech had been edited",
+      "He was only quoting a well-known historian on Partition",
+      "He meant Frontier Gandhi, Khan Abdul Ghaffar Khan",
+      "He was praising Jinnah's early role in Congress"
+    ],
+    a: 2,
+    note: "Gautam said he meant to name Khan Abdul Ghaffar Khan, the Frontier Gandhi, and called it a slip of the tongue. He said no Indian could respect Jinnah, who was responsible for Partition."
+  },
+  {
+    day: "Dec 13", topic: "Politics",
+    ctx: "Maharashtra's Fadnavis ordered a probe into Adani Green's Tarali pumped storage project in Satara and said the company was '100% at fault'.",
+    q: "What had the company done?",
+    opts: [
+      "Started building work inside the Koyna wildlife sanctuary",
+      "Put the project cost at ₹56.75 crore, not ₹5,675 crore",
+      "Skipped the wildlife board approval altogether",
+      "Paid the deposit but never filed its project report"
+    ],
+    a: 1,
+    note: "In a notarised affidavit Adani Green valued the project at ₹56.75 crore instead of ₹5,675 crore, cutting its 4% wildlife deposit by 99%. Fadnavis said the project isn't on forest land, so the issue is the cost figure."
+  },
+  {
+    day: "Dec 13", topic: "Bengal",
+    ctx: "Bricks and eggs were thrown at Abhishek Banerjee's convoy in Joka, and Mamata was stopped by police for four hours on her way there.",
+    q: "Where was Abhishek going when he was attacked?",
+    opts: [
+      "To the Calcutta High Court for a hearing on SIR",
+      "To Mamata's Kalighat house after a rally",
+      "To the Diamond Harbour SP's office over his Sebashray camps",
+      "To the ED office in Salt Lake for questioning over the jobs scam"
+    ],
+    a: 2,
+    note: "He was going to the Diamond Harbour SP's office to be questioned over alleged irregularities in his Sebashray medical camps. He was questioned for six hours."
+  },
+  {
+    day: "Dec 12", topic: "Bengal",
+    ctx: "The Assembly passed four bills. One of them set up a new quota.",
+    q: "What does that quota do?",
+    opts: [
+      "10% of college seats for the economically weaker",
+      "10% of state government jobs for Rajbanshi speakers",
+      "33% of seats in state colleges for women",
+      "7% of college seats for OBCs, cut down from 17%"
+    ],
+    a: 0,
+    note: "It brings a 10% EWS quota into colleges, alongside SC 22%, ST 6% and OBC 7%. Rajbanshi official language status was a separate Suvendu promise."
+  },
+  {
+    day: "Dec 12", topic: "Sport",
+    ctx: "Sindarov became world champion after training with Munich-based coach Roman Vidonyak since January 2025.",
+    q: "What is unusual about Vidonyak's method?",
+    opts: [
+      "He trains Sindarov only through online blitz games",
+      "His camps use no laptops or chess engines",
+      "He banned Counter-Strike during their camps",
+      "He relies on AI engines to prepare all openings"
+    ],
+    a: 1,
+    note: "Vidonyak's 16 camps over 180 days used no laptops or engines, because a player can't use a computer during a game. Sindarov still plays Counter-Strike and says it helps him unwind."
+  }
+];
+
+
+const form = document.getElementById('quiz');
+const counter = document.getElementById('counter');
+const checkBtn = document.getElementById('check');
+const resetBtn = document.getElementById('reset');
+const result = document.getElementById('result');
+let previousScore = null;
+let scored = false;
+
+function shuffleAll(){
+  QUESTIONS.forEach(item => {
+    const right = item.opts[item.a];
+    for (let k = item.opts.length - 1; k > 0; k--) {
+      const r = Math.floor(Math.random() * (k + 1));
+      [item.opts[k], item.opts[r]] = [item.opts[r], item.opts[k]];
+    }
+    item.a = item.opts.indexOf(right);
+  });
+}
+
+function build(){
+  form.innerHTML = '';
+  QUESTIONS.forEach((item, i) => {
+    const block = document.createElement('div');
+    block.className = 'q';
+    block.id = 'q' + i;
+
+    const head = document.createElement('div');
+    head.className = 'q-head';
+    const folio = document.createElement('span');
+    folio.className = 'folio';
+    folio.textContent = i + 1;
+    const dateline = document.createElement('span');
+    dateline.className = 'dateline';
+    dateline.textContent = item.day;
+    const topic = document.createElement('span');
+    topic.className = 'topic';
+    topic.textContent = item.topic;
+    head.appendChild(folio);
+    head.appendChild(dateline);
+    head.appendChild(topic);
+    block.appendChild(head);
+
+    const ctx = document.createElement('p');
+    ctx.className = 'context';
+    ctx.textContent = item.ctx;
+    block.appendChild(ctx);
+
+    const prompt = document.createElement('p');
+    prompt.className = 'prompt';
+    prompt.textContent = item.q;
+    block.appendChild(prompt);
+
+    const opts = document.createElement('div');
+    opts.className = 'opts';
+    item.opts.forEach((text, j) => {
+      const label = document.createElement('label');
+      label.className = 'opt';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'q' + i;
+      input.value = j;
+      const span = document.createElement('span');
+      span.textContent = text;
+      label.appendChild(input);
+      label.appendChild(span);
+      opts.appendChild(label);
+    });
+    block.appendChild(opts);
+    form.appendChild(block);
+  });
+}
+
+function answered(){
+  let n = 0;
+  QUESTIONS.forEach((_, i) => {
+    if (form.querySelector('input[name="q' + i + '"]:checked')) n++;
+  });
+  return n;
+}
+
+function refresh(){
+  const n = answered();
+  counter.textContent = n + ' of 20 answered';
+  checkBtn.disabled = n === 0 || scored;
+
+  const done = n / 20;
+  const parts = [
+    Math.min(done * 4, 1), Math.min(Math.max(done * 4 - 1, 0), 1),
+    Math.min(Math.max(done * 4 - 2, 0), 1), Math.min(Math.max(done * 4 - 3, 0), 1)
+  ];
+  ['regC','regM','regY','regK'].forEach((id, k) => {
+    document.getElementById(id).style.flexGrow = parts[k];
+  });
+
+  form.querySelectorAll('label.opt').forEach(l => {
+    if (!scored) l.classList.toggle('picked', l.querySelector('input').checked);
+  });
+}
+
+form.addEventListener('change', refresh);
+
+checkBtn.addEventListener('click', () => {
+  scored = true;
+  let score = 0;
+  const misses = [];
+  const byTopic = {};
+
+  QUESTIONS.forEach((item, i) => {
+    const picked = form.querySelector('input[name="q' + i + '"]:checked');
+    const chosen = picked ? Number(picked.value) : null;
+    const labels = form.querySelectorAll('#q' + i + ' label.opt');
+
+    labels.forEach((label, j) => {
+      label.classList.remove('picked');
+      label.querySelector('input').disabled = true;
+      if (j === item.a){
+        label.classList.add('correct');
+        const tag = document.createElement('span');
+        tag.className = 'tag ok';
+        tag.textContent = 'correct';
+        label.appendChild(tag);
+      }
+      if (chosen === j && chosen !== item.a){
+        label.classList.add('wrong');
+        const tag = document.createElement('span');
+        tag.className = 'tag no';
+        tag.textContent = 'you chose';
+        label.appendChild(tag);
+      }
+    });
+
+    const ex = document.createElement('div');
+    ex.className = 'explain ' + (chosen === item.a ? 'ok' : 'no');
+    const lead = document.createElement('span');
+    lead.className = 'lead';
+    lead.textContent = chosen === item.a ? 'Right.' : (chosen === null ? 'Not answered.' : 'Not quite.');
+    ex.appendChild(lead);
+    ex.appendChild(document.createTextNode(item.note));
+    document.getElementById('q' + i).appendChild(ex);
+
+    if (!byTopic[item.topic]) byTopic[item.topic] = 0;
+    if (chosen === item.a){ score++; byTopic[item.topic]++; }
+    else misses.push({ item: item, chosen: chosen });
+  });
+
+  document.getElementById('scoreNum').textContent = score;
+
+  const clean = Object.keys(byTopic).filter(t => byTopic[t] === 2);
+  let verdict;
+  if (score === 20) verdict = 'Every one. You read the arguments, not just the headlines.';
+  else if (score >= 16) verdict = 'Strong. The reasoning is sticking.';
+  else if (score >= 11) verdict = 'You caught the stories. Some of the arguments slipped.';
+  else if (score >= 6) verdict = 'The events landed. The why behind them did not.';
+  else verdict = 'Worth a second pass through the opinion and explained pages.';
+  if (clean.length && score < 20){
+    verdict += ' Clean sweep on ' + clean.join(', ') + '.';
+  }
+  document.getElementById('verdict').textContent = verdict;
+
+  const compare = document.getElementById('compare');
+  if (previousScore !== null){
+    const diff = score - previousScore;
+    const move = diff > 0 ? 'up ' + diff : (diff < 0 ? 'down ' + Math.abs(diff) : 'level');
+    compare.textContent = 'Last attempt: ' + previousScore + ' out of 20. You are ' + move + ' this time.';
+    compare.style.display = 'block';
+  } else {
+    compare.style.display = 'none';
+  }
+  previousScore = score;
+
+  const review = document.getElementById('review');
+  review.innerHTML = '';
+  const sub = document.getElementById('reviewSub');
+
+  if (misses.length === 0){
+    document.getElementById('reviewHead').textContent = 'Nothing missed';
+    sub.textContent = '';
+    const ok = document.createElement('div');
+    ok.className = 'allright';
+    ok.textContent = 'All twenty correct. Scroll up if you want to reread the reasoning under each answer.';
+    review.appendChild(ok);
+  } else {
+    document.getElementById('reviewHead').textContent = 'What you missed';
+    sub.textContent = misses.length + (misses.length === 1 ? ' question' : ' questions') + ', with the answer and the reasoning behind it.';
+    misses.forEach(m => {
+      const box = document.createElement('div');
+      box.className = 'miss';
+
+      const qt = document.createElement('p');
+      qt.className = 'qt';
+      qt.textContent = m.item.topic + ', ' + m.item.day + ' — ' + m.item.q;
+      box.appendChild(qt);
+
+      const you = document.createElement('p');
+      you.className = 'you';
+      you.textContent = 'You chose: ' + (m.chosen === null ? 'nothing' : m.item.opts[m.chosen]);
+      box.appendChild(you);
+
+      const right = document.createElement('p');
+      right.className = 'right';
+      right.textContent = 'Answer: ' + m.item.opts[m.item.a];
+      box.appendChild(right);
+
+      const note = document.createElement('p');
+      note.className = 'note';
+      note.textContent = m.item.note;
+      box.appendChild(note);
+
+      review.appendChild(box);
+    });
+  }
+
+  result.classList.add('show');
+  checkBtn.disabled = true;
+  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+resetBtn.addEventListener('click', () => {
+  scored = false;
+  result.classList.remove('show');
+  shuffleAll();
+  build();
+  refresh();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+shuffleAll();
+build();
+refresh();
+</script>
+<script src="/current-affairs-paper/attempts.js"></script>
+</body>
+</html>
