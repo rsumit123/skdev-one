@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Current affairs quiz — 14 to 20 December 2026</title>
+<style>
+  :root{ color-scheme: only light; }
+  *{box-sizing:border-box}
+  html{background:#F7F6F2}
+  body{
+    margin:0;padding:0;
+    background:#F7F6F2;
+    color:#1C222C;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .registration{position:sticky;top:0;z-index:20;display:flex;height:6px;background:#D8D5CC}
+  .registration span{height:100%;transition:flex-grow .35s ease}
+  .reg-c{background:#0E7C9B}
+  .reg-m{background:#B32570}
+  .reg-y{background:#C9971B}
+  .reg-k{background:#1C222C}
+
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px 96px}
+
+  header{padding:50px 0 32px;border-bottom:1px solid #D8D5CC}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;font-size:40px;line-height:1.12;
+    margin:0 0 14px;letter-spacing:-0.01em;color:#1C222C;
+  }
+  .standfirst{color:#5A6472;font-size:15px;margin:0;max-width:54ch}
+  .meta{margin-top:20px;font-size:13px;color:#5A6472}
+
+  .progress{
+    position:sticky;top:6px;z-index:19;
+    background:rgba(247,246,242,.95);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid #D8D5CC;
+    padding:11px 0;margin-bottom:6px;
+    font-size:13px;color:#5A6472;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+
+  .q{padding:32px 0;border-bottom:1px solid #D8D5CC}
+  .q-head{display:flex;gap:12px;align-items:baseline;margin-bottom:12px;flex-wrap:wrap}
+  .folio{font-family:Georgia,serif;font-size:14px;color:#5A6472;min-width:26px}
+  .dateline{font-size:11px;color:#FFFFFF;background:#5A6472;padding:2px 7px;border-radius:2px}
+  .topic{font-size:12px;color:#5A6472}
+  .context{
+    font-size:14px;color:#5A6472;margin:0 0 14px;
+    padding-left:14px;border-left:2px solid #D8D5CC;max-width:60ch;
+  }
+  .prompt{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:19px;line-height:1.45;margin:0 0 18px;color:#1C222C;
+  }
+  .opts{display:grid;gap:8px}
+  label.opt{
+    display:flex;gap:12px;align-items:flex-start;
+    background:#FFFFFF;color:#1C222C;
+    border:1px solid #D8D5CC;
+    border-radius:4px;padding:13px 15px;cursor:pointer;
+    transition:background .12s ease,border-color .12s ease;
+    font-size:15px;
+  }
+  label.opt:hover{background:#EFEDE6}
+  label.opt input{margin:3px 0 0;accent-color:#0E7C9B;flex:none}
+  label.opt:focus-within{outline:2px solid #0E7C9B;outline-offset:2px}
+  label.opt.picked{border-color:#0E7C9B;background:#EFEDE6}
+  label.opt.correct{border-color:#1F7A55;border-width:2px}
+  label.opt.wrong{border-color:#B23A35;border-width:2px}
+  .tag{margin-left:auto;font-size:12px;flex:none;padding-left:10px}
+  .tag.ok{color:#1F7A55}
+  .tag.no{color:#B23A35}
+
+  .explain{
+    margin-top:12px;padding:12px 15px;background:#FFFFFF;
+    border:1px solid #D8D5CC;border-left:3px solid #1F7A55;
+    border-radius:0 4px 4px 0;font-size:14px;color:#1C222C;
+  }
+  .explain.no{border-left-color:#B23A35}
+  .explain .lead{font-weight:600;margin-right:6px}
+  .explain.ok .lead{color:#1F7A55}
+  .explain.no .lead{color:#B23A35}
+  .actions{
+    position:fixed;left:0;right:0;bottom:0;z-index:25;
+    background:rgba(247,246,242,.97);border-top:1px solid #D8D5CC;
+    padding:14px 20px;display:flex;gap:12px;justify-content:center;align-items:center;
+    backdrop-filter:blur(6px);
+  }
+  button{
+    font:inherit;font-size:15px;border-radius:4px;cursor:pointer;
+    padding:11px 22px;border:1px solid #D8D5CC;background:#FFFFFF;color:#1C222C;
+  }
+  button.primary{background:#1C222C;color:#FFFFFF;border-color:#1C222C}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button:focus-visible{outline:2px solid #0E7C9B;outline-offset:2px}
+
+  .result{display:none;padding:38px 0 10px;border-bottom:1px solid #D8D5CC}
+  .result.show{display:block}
+  .score{font-family:Georgia,serif;font-size:64px;line-height:1;margin:0;color:#1C222C}
+  .score small{font-size:26px;color:#5A6472}
+  .verdict{margin:12px 0 0;color:#5A6472;font-size:15px}
+  .compare{
+    margin-top:18px;padding:12px 15px;border-left:3px solid #C9971B;
+    background:#FFFFFF;font-size:14px;color:#1C222C;
+  }
+  .review-head{font-family:Georgia,serif;font-size:22px;margin:36px 0 6px;font-weight:400;color:#1C222C}
+  .review-sub{color:#5A6472;font-size:14px;margin:0 0 18px}
+  .miss{
+    border-left:3px solid #B23A35;background:#FFFFFF;border-top:1px solid #D8D5CC;
+    border-right:1px solid #D8D5CC;border-bottom:1px solid #D8D5CC;
+    padding:14px 16px;margin-bottom:12px;font-size:14px;border-radius:0 4px 4px 0;
+  }
+  .miss p{margin:0 0 7px}
+  .miss .qt{font-family:Georgia,serif;font-size:16px;color:#1C222C}
+  .miss .you{color:#B23A35}
+  .miss .right{color:#1F7A55}
+  .miss .note{color:#5A6472;font-size:13px;margin:0}
+  .allright{
+    border-left:3px solid #1F7A55;background:#FFFFFF;
+    border-top:1px solid #D8D5CC;border-right:1px solid #D8D5CC;border-bottom:1px solid #D8D5CC;
+    padding:14px 16px;font-size:14px;border-radius:0 4px 4px 0;color:#1C222C;
+  }
+
+  @media (max-width:560px){
+    h1{font-size:31px}
+    .prompt{font-size:17px}
+    .score{font-size:52px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (forced-colors:active){
+    label.opt{border:1px solid currentColor}
+    label.opt.correct,label.opt.wrong{border-width:3px}
+  }
+</style>
+</head>
+<body>
+
+<div class="registration" aria-hidden="true">
+  <span class="reg-c" id="regC" style="flex-grow:0"></span>
+  <span class="reg-m" id="regM" style="flex-grow:0"></span>
+  <span class="reg-y" id="regY" style="flex-grow:0"></span>
+  <span class="reg-k" id="regK" style="flex-grow:0"></span>
+</div>
+
+<div class="wrap">
+
+<header>
+  <h1>Current affairs: the week of 14 to 20 December</h1>
+  <p class="standfirst">Ten topics, two questions each. Every question sets up its own background first, so you can reason your way through even if you missed the story when it ran.</p>
+  <p class="meta">One answer each. Nothing is scored until you check. After that, every question shows why the right answer is right.</p>
+</header>
+
+<div class="progress">
+  <span id="counter">0 of 20 answered</span>
+  <span id="lastScore"></span>
+</div>
+
+<form id="quiz"></form>
+
+<section class="result" id="result" aria-live="polite">
+  <p class="score"><span id="scoreNum">0</span><small> / 20</small></p>
+  <p class="verdict" id="verdict"></p>
+  <div class="compare" id="compare" style="display:none"></div>
+  <h2 class="review-head" id="reviewHead">What you missed</h2>
+  <p class="review-sub" id="reviewSub"></p>
+  <div id="review"></div>
+</section>
+
+</div>
+
+<div class="actions">
+  <button type="button" class="primary" id="check" disabled>Check answers</button>
+  <button type="button" id="reset">Start over</button>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    day: "Dec 15", topic: "Inflation and the RBI",
+    ctx: "Retail inflation was 6.17% in November, above the RBI's 2–6% band for a second month. The law that set up inflation targeting also says what happens if the RBI misses the band for too long.",
+    q: "What must the RBI do if average inflation stays outside the band for three straight quarters?",
+    opts: [
+      "Send the government a report on why it failed, what it will do and by when",
+      "Raise the repo rate at every meeting until inflation is back inside the band",
+      "Hand the inflation target to the finance ministry until the band is met again",
+      "Call an emergency MPC meeting and publish fresh inflation forecasts in a week"
+    ],
+    a: 0,
+    note: "Under the RBI Act, three consecutive quarters outside the band counts as a failure. The RBI must then write to the Centre explaining the reasons, the steps it will take and how long it expects them to take. It is an accountability rule. It doesn't force any particular rate move or take the target away."
+  },
+  {
+    day: "Dec 20", topic: "Inflation and the RBI",
+    ctx: "Core inflation, which leaves out food and fuel, held at 4.5% in November. Economists still said it understated price pressure. A version that also strips out gold and silver has risen from 1.5% in January to 5.3%.",
+    q: "Why did core inflation at 4.5% look calmer than it really was?",
+    opts: [
+      "Cheaper fuel after an excise cut dragged the core figure down",
+      "Falling gold and silver prices offset price rises everywhere else",
+      "A high base from last November flattered this year's core reading",
+      "Food prices, which make up a large share of core, briefly dipped"
+    ],
+    a: 1,
+    note: "Gold and silver sit inside core inflation (under personal care), and their prices were falling. That cancelled out rises in other items. Strip them out and the trend is clearly up: 116 of 358 items rose 6% or more in November. Food and fuel are excluded from core by definition, so neither of those options can explain it."
+  },
+  {
+    day: "Dec 14", topic: "Trade deals",
+    ctx: "Under the India–Canada CEPA, Canada removes duties on 97.77% of its tariff lines for Indian goods. India's own average tariff is about 16%. Canada's is 3.6%.",
+    q: "Why does Canada's offer help Indian exporters less than the headline suggests?",
+    opts: [
+      "Most of those lines cover goods that India barely sells to Canada at all today",
+      "Most Indian goods already enter Canada at low duties, so the cut is small",
+      "Canada's cuts are phased in over 15 years, so little changes for now",
+      "Canada keeps its quota limits on Indian goods even after duties go"
+    ],
+    a: 1,
+    note: "With Canada's average tariff already at 3.6%, removing duties saves Indian exporters only a few percent on most goods. The real gains are in the few high-duty lines. India starts from much higher tariffs, so its concessions are worth more to Canada than the line count suggests."
+  },
+  {
+    day: "Dec 18", topic: "Trade deals",
+    ctx: "The India–EU deal cuts duties on European cars sharply. Explained warned buyers not to expect showroom prices to fall much.",
+    q: "Why won't most European car prices drop much?",
+    opts: [
+      "Carmakers have said they will keep the duty savings as profit",
+      "GST and state road tax make up most of a car's on-road price",
+      "Most are assembled here from kits that already pay only 16–17%",
+      "The lower duty only applies to electric cars, which sell little"
+    ],
+    a: 2,
+    note: "The steep headline duties apply to fully built imported cars. Most European cars sold in India are put together locally from completely knocked down (CKD) kits, which already pay about 16–17%. Cutting the duty on fully built cars barely touches them. Wine faces a similar story."
+  },
+  {
+    day: "Dec 17", topic: "Trade deals",
+    ctx: "India and the EU signed their free trade agreement. Duties go to zero at once on 70.4% of tariff lines, covering 90.7% of trade by value. Cars got special treatment.",
+    q: "What did India agree on European cars?",
+    opts: [
+      "Duties fall to 10% for a quota of 250,000 cars a year",
+      "Duties are phased out fully over ten years for all cars",
+      "Duties fall to 30% at once and to 10% within five years",
+      "Duties fall to 10% for electric cars, the rest stay as is"
+    ],
+    a: 0,
+    note: "India cut duties on EU cars to 10%, but only within a quota of 250,000 cars a year. Above that, the higher duties apply. That quota protects the domestic industry while giving European brands a large opening."
+  },
+  {
+    day: "Dec 16", topic: "India–US deal",
+    ctx: "India and the US agreed an interim trade deal. India is likely to face a 17% tariff and stated an intent to buy $500 billion of US goods. Some sectors stayed off the table.",
+    q: "Which areas did India keep as red lines?",
+    opts: [
+      "Pharma patents and cross-border data flows",
+      "Dairy and genetically modified (GM) crops",
+      "Steel, aluminium and auto components",
+      "Rice and wheat procurement prices at MSP"
+    ],
+    a: 1,
+    note: "Dairy and GM crops stayed out. Both touch millions of small farmers and are politically sensitive. The $500 billion purchase figure is an intention, not a binding commitment, and Goyal later said India has 'accepted' 17% for now and it can only go down."
+  },
+  {
+    day: "Dec 19", topic: "Chinakuri mine",
+    ctx: "The Chinakuri mine is run by Innovative Mining Projects, 75% owned by BKB Transport. ECL signed the contract in May 2023 for an 8% revenue share. The Express traced BKB's history with another Coal India subsidiary, BCCL.",
+    q: "What had BCCL done to BKB Transport in March 2022?",
+    opts: [
+      "Fined it after a fatal accident at one of its coal mines",
+      "Barred it from tenders for two years over bid-rigging",
+      "Cancelled its transport contract for missing deliveries",
+      "Blacklisted it for not paying royalty on coal it moved"
+    ],
+    a: 1,
+    note: "BCCL barred BKB for two years for bid-rigging, citing a family link with another bidder, Variant Commercial. The Jharkhand High Court set the ban aside in February 2023. A month later BKB set up Innovative Mining Projects, which won Chinakuri."
+  },
+  {
+    day: "Dec 19", topic: "Chinakuri mine",
+    ctx: "Chinakuri was the first Coal India mine run under the mine developer-cum-operator (MDO) model. Discontinued underground mines go to private firms that run them and share revenue with Coal India. Labour is 50–60% of the cost of underground mining.",
+    q: "Why do experts say this model can put safety at risk?",
+    opts: [
+      "MDO mines are exempt from the Mines Act's safety inspections",
+      "Operators earn a fixed fee, so they have no stake in the mine",
+      "Coal India must buy all their coal at a fixed price, however it is mined",
+      "Operators profit by cutting costs, and labour is the biggest cost"
+    ],
+    a: 3,
+    note: "The operator keeps what's left after paying Coal India its revenue share, so lower costs mean higher profit. With labour making up most of the cost, the savings tend to come from fewer or cheaper workers and weaker safety spending. MDO mines are still covered by mine safety law, and operators earn from revenue, not a fixed fee."
+  },
+  {
+    day: "Dec 17", topic: "Delimitation and quotas",
+    ctx: "Parliament passed the amendment for delimitation and women's reservation earlier this month. It still needs ratification by state legislatures before the President can sign it.",
+    q: "Why does this amendment need the states' approval?",
+    opts: [
+      "Delimitation is a State List subject in the Seventh Schedule",
+      "It changes how states are represented in Parliament",
+      "Any change in seat numbers needs two-thirds of all states",
+      "Women's reservation also applies to state Assemblies"
+    ],
+    a: 1,
+    note: "Article 368(2) says amendments touching certain federal features, including the representation of states in Parliament, need ratification by at least half the state legislatures. Redrawing and adding Lok Sabha seats changes each state's share. The threshold is half the states, not two-thirds."
+  },
+  {
+    day: "Dec 15", topic: "Delimitation and quotas",
+    ctx: "Women's reserved seats will rotate from one election to the next. Yogendra Yadav argued this rotation weakens accountability.",
+    q: "What is the reasoning behind his argument?",
+    opts: [
+      "Rotation means local voters never get a real say in who is chosen to contest",
+      "Parties will field relatives of sitting MPs in the reserved seats",
+      "An MP who can't run from the same seat again has less reason to serve it",
+      "Reserved seats are redrawn each time, so voters keep losing their MP"
+    ],
+    a: 2,
+    note: "If a seat will be reserved for someone else next time, the sitting MP can't seek re-election there. Voters lose the chance to reward or punish them, and the MP has less reason to build up the constituency. Rotation moves the reservation between existing seats. It doesn't redraw boundaries each time."
+  },
+  {
+    day: "Dec 19", topic: "Delimitation and quotas",
+    ctx: "After delimitation, state Assemblies grow by about half. An Express analysis found ST-reserved seats won't grow as fast as total seats in tribal states. Jharkhand's Assembly has 28 ST seats out of 81.",
+    q: "How many ST seats did the analysis project for Jharkhand?",
+    opts: [
+      "28, unchanged",
+      "32",
+      "37",
+      "42"
+    ],
+    a: 1,
+    note: "The projection is 32, not the 42 a straight 50% increase would give. The ST share of Jharkhand's Assembly would fall from 34.6% to 26.2%. In Chhattisgarh, the ST share would slip from 32.2% to about 30.4%, which is behind the tribal protests there."
+  },
+  {
+    day: "Dec 19", topic: "Kids, phones and security",
+    ctx: "The NCPCR released draft rules for children online. They set out what each age group can use, and what platforms must do when they can't confirm a user's age.",
+    q: "How must a platform treat a user whose age it hasn't verified?",
+    opts: [
+      "As an adult, until a parent or guardian files a complaint",
+      "As under 13, which requires verified parental consent",
+      "As 13 to 15, with no AI chatbots or algorithmic feeds",
+      "As 16 or 17, with AI allowed but no romantic role-play"
+    ],
+    a: 2,
+    note: "Until age is confirmed, the account is treated as belonging to a 13–15-year-old. That group gets no AI chatbots, no infinite scroll and no notifications from 10pm to 7am. Under 13 needs verified parental consent, and 16–17-year-olds can use AI chatbots with safeguards."
+  },
+  {
+    day: "Dec 20", topic: "Kids, phones and security",
+    ctx: "The telecom department wants messaging apps like WhatsApp to work only while the registered SIM is in the phone. Today, an account keeps working after the first OTP check even if the SIM is removed.",
+    q: "What problem is SIM binding meant to fix?",
+    opts: [
+      "Apps can't be traced to a user once the SIM card is changed",
+      "Fraudsters abroad keep using Indian numbers after the SIM is gone",
+      "Users run one account on several phones, which weakens encryption",
+      "Payment features in chat apps skip the KYC that banks must do"
+    ],
+    a: 1,
+    note: "Because accounts keep working without the SIM, cybercriminals, often overseas, kept using Indian numbers even after the SIMs were deactivated. The DoT cites cyber fraud losses of over ₹22,800 crore in 2024. Binding the app to the SIM ties each account to an active Indian connection."
+  },
+  {
+    day: "Dec 20", topic: "Kids, phones and security",
+    ctx: "UIDAI told Aadhaar authentication agencies to switch to post-quantum encryption by January 15, 2027, even though no quantum computer today can break current encryption.",
+    q: "Why is there a rush to switch before such computers exist?",
+    opts: [
+      "Data captured today can be stored and decrypted once they do exist",
+      "Quantum computers are already used by some criminal gangs for attacks",
+      "The new encryption is far faster, which cuts authentication delays",
+      "Global card networks require it from all payment-linked IDs next year"
+    ],
+    a: 0,
+    note: "This is the 'harvest now, decrypt later' threat. An attacker can record encrypted traffic today and wait until quantum computers can break it. Aadhaar data stays sensitive for decades, so the protection has to come before the computers do."
+  },
+  {
+    day: "Dec 19", topic: "Law and institutions",
+    ctx: "The US returned 657 items to India as stolen antiquities, valued at $14 million. An ASI report found only about 160 of them qualify as antiquities.",
+    q: "Why didn't the rest qualify?",
+    opts: [
+      "They had been legally exported from India with valid permits",
+      "They turned out to have been made outside India, in Nepal",
+      "They were less than 100 years old, the legal cut-off",
+      "They were made after 1947 and so count as modern art"
+    ],
+    a: 2,
+    note: "Under Indian law, an antiquity must be at least 100 years old. Most of the returned items didn't meet that cut-off. The report raises questions about how they were valued and labelled when they came back."
+  },
+  {
+    day: "Dec 20", topic: "Law and institutions",
+    ctx: "Delhi Police registered an FIR against Sonia Gandhi after a court order. The complaint says her name was on the electoral roll in 1980. She became an Indian citizen in 1983.",
+    q: "Why would a 1980 entry on the roll be a problem?",
+    opts: [
+      "A spouse of a citizen can only enrol five years after marriage",
+      "Voters must have lived in India for 12 years before enrolling",
+      "Only Indian citizens can legally be enrolled as voters",
+      "Names can only be added during a full revision of the roll"
+    ],
+    a: 2,
+    note: "Article 326 and the Representation of the People Act, 1950 limit the vote to Indian citizens. A non-citizen can't legally be enrolled. The complaint says she was on the roll three years before becoming a citizen. Congress calls the case a vendetta."
+  },
+  {
+    day: "Dec 15", topic: "Jharkhand",
+    ctx: "Jamshedpur's proposed Dhalbhumgarh airport was deferred.",
+    q: "What held it up?",
+    opts: [
+      "The state failed to acquire land from tribal owners in time",
+      "It needed about 75,000 trees felled in an elephant reserve",
+      "AAI found passenger demand too low to justify a new airport",
+      "Its runway would overlap with a defence air training zone"
+    ],
+    a: 1,
+    note: "The site falls in an elephant reserve and the project would have needed about 75,000 trees cut down. That environmental cost is what stalled it."
+  },
+  {
+    day: "Dec 18", topic: "Jharkhand",
+    ctx: "A vlogger from West Singhbhum was sent to jail under the Wildlife Protection Act after posting a video involving a protected bird.",
+    q: "Which bird was it?",
+    opts: [
+      "Grey francolin",
+      "Indian peafowl",
+      "Red junglefowl",
+      "Common hill myna"
+    ],
+    a: 0,
+    note: "It was a grey francolin, known locally as titar. It is protected under the Wildlife Protection Act, so catching, killing or keeping one is an offence, even though many people think of it as ordinary game."
+  },
+  {
+    day: "Dec 20", topic: "Economy",
+    ctx: "India's first integrated plant for rare earth permanent magnets opened in Hyderabad. India imported over 53,000 tonnes of these magnets in 2024–25, more than 90% from China.",
+    q: "What is the new plant's capacity?",
+    opts: [
+      "500 tonnes a year",
+      "1,200 tonnes a year",
+      "6,000 tonnes a year",
+      "53,000 tonnes a year"
+    ],
+    a: 0,
+    note: "The plant can make 500 tonnes a year, under 1% of imports. The government's scheme aims for 6,000 tonnes a year in total, split among five firms with up to 1,200 tonnes each. So India will rely on China for years yet."
+  },
+  {
+    day: "Dec 20", topic: "Cricket",
+    ctx: "India beat Sri Lanka by nine wickets in Ahmedabad to win the ODI series 2-1, chasing 312.",
+    q: "How did India finish the chase?",
+    opts: [
+      "Gill 172* and Kohli 107*, in an unbroken 273-run stand",
+      "Rohit and Kohli put on 231 before Gill took them home",
+      "Rohit and Gill added 143 and Kohli finished it with 107*",
+      "Gill 172* and KL Rahul 61*, after Kohli fell for 25"
+    ],
+    a: 0,
+    note: "After Rohit fell for 25, Gill (172 not out) and Kohli (107 not out) added an unbroken 273. The 231-run stand was Rohit and Kohli in Visakhapatnam, and the 143 was Rohit and Gill in Bengaluru. Gill still said India's fielding had been 'very below average'."
+  }
+];
+
+
+const form = document.getElementById('quiz');
+const counter = document.getElementById('counter');
+const checkBtn = document.getElementById('check');
+const resetBtn = document.getElementById('reset');
+const result = document.getElementById('result');
+let previousScore = null;
+let scored = false;
+
+function shuffleAll(){
+  QUESTIONS.forEach(item => {
+    const right = item.opts[item.a];
+    for (let k = item.opts.length - 1; k > 0; k--) {
+      const r = Math.floor(Math.random() * (k + 1));
+      [item.opts[k], item.opts[r]] = [item.opts[r], item.opts[k]];
+    }
+    item.a = item.opts.indexOf(right);
+  });
+}
+
+function build(){
+  form.innerHTML = '';
+  QUESTIONS.forEach((item, i) => {
+    const block = document.createElement('div');
+    block.className = 'q';
+    block.id = 'q' + i;
+
+    const head = document.createElement('div');
+    head.className = 'q-head';
+    const folio = document.createElement('span');
+    folio.className = 'folio';
+    folio.textContent = i + 1;
+    const dateline = document.createElement('span');
+    dateline.className = 'dateline';
+    dateline.textContent = item.day;
+    const topic = document.createElement('span');
+    topic.className = 'topic';
+    topic.textContent = item.topic;
+    head.appendChild(folio);
+    head.appendChild(dateline);
+    head.appendChild(topic);
+    block.appendChild(head);
+
+    const ctx = document.createElement('p');
+    ctx.className = 'context';
+    ctx.textContent = item.ctx;
+    block.appendChild(ctx);
+
+    const prompt = document.createElement('p');
+    prompt.className = 'prompt';
+    prompt.textContent = item.q;
+    block.appendChild(prompt);
+
+    const opts = document.createElement('div');
+    opts.className = 'opts';
+    item.opts.forEach((text, j) => {
+      const label = document.createElement('label');
+      label.className = 'opt';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'q' + i;
+      input.value = j;
+      const span = document.createElement('span');
+      span.textContent = text;
+      label.appendChild(input);
+      label.appendChild(span);
+      opts.appendChild(label);
+    });
+    block.appendChild(opts);
+    form.appendChild(block);
+  });
+}
+
+function answered(){
+  let n = 0;
+  QUESTIONS.forEach((_, i) => {
+    if (form.querySelector('input[name="q' + i + '"]:checked')) n++;
+  });
+  return n;
+}
+
+function refresh(){
+  const n = answered();
+  counter.textContent = n + ' of 20 answered';
+  checkBtn.disabled = n === 0 || scored;
+
+  const done = n / 20;
+  const parts = [
+    Math.min(done * 4, 1), Math.min(Math.max(done * 4 - 1, 0), 1),
+    Math.min(Math.max(done * 4 - 2, 0), 1), Math.min(Math.max(done * 4 - 3, 0), 1)
+  ];
+  ['regC','regM','regY','regK'].forEach((id, k) => {
+    document.getElementById(id).style.flexGrow = parts[k];
+  });
+
+  form.querySelectorAll('label.opt').forEach(l => {
+    if (!scored) l.classList.toggle('picked', l.querySelector('input').checked);
+  });
+}
+
+form.addEventListener('change', refresh);
+
+checkBtn.addEventListener('click', () => {
+  scored = true;
+  let score = 0;
+  const misses = [];
+  const byTopic = {};
+
+  QUESTIONS.forEach((item, i) => {
+    const picked = form.querySelector('input[name="q' + i + '"]:checked');
+    const chosen = picked ? Number(picked.value) : null;
+    const labels = form.querySelectorAll('#q' + i + ' label.opt');
+
+    labels.forEach((label, j) => {
+      label.classList.remove('picked');
+      label.querySelector('input').disabled = true;
+      if (j === item.a){
+        label.classList.add('correct');
+        const tag = document.createElement('span');
+        tag.className = 'tag ok';
+        tag.textContent = 'correct';
+        label.appendChild(tag);
+      }
+      if (chosen === j && chosen !== item.a){
+        label.classList.add('wrong');
+        const tag = document.createElement('span');
+        tag.className = 'tag no';
+        tag.textContent = 'you chose';
+        label.appendChild(tag);
+      }
+    });
+
+    const ex = document.createElement('div');
+    ex.className = 'explain ' + (chosen === item.a ? 'ok' : 'no');
+    const lead = document.createElement('span');
+    lead.className = 'lead';
+    lead.textContent = chosen === item.a ? 'Right.' : (chosen === null ? 'Not answered.' : 'Not quite.');
+    ex.appendChild(lead);
+    ex.appendChild(document.createTextNode(item.note));
+    document.getElementById('q' + i).appendChild(ex);
+
+    if (!byTopic[item.topic]) byTopic[item.topic] = 0;
+    if (chosen === item.a){ score++; byTopic[item.topic]++; }
+    else misses.push({ item: item, chosen: chosen });
+  });
+
+  document.getElementById('scoreNum').textContent = score;
+
+  const clean = Object.keys(byTopic).filter(t => byTopic[t] === 2);
+  let verdict;
+  if (score === 20) verdict = 'Every one. You read the arguments, not just the headlines.';
+  else if (score >= 16) verdict = 'Strong. The reasoning is sticking.';
+  else if (score >= 11) verdict = 'You caught the stories. Some of the arguments slipped.';
+  else if (score >= 6) verdict = 'The events landed. The why behind them did not.';
+  else verdict = 'Worth a second pass through the opinion and explained pages.';
+  if (clean.length && score < 20){
+    verdict += ' Clean sweep on ' + clean.join(', ') + '.';
+  }
+  document.getElementById('verdict').textContent = verdict;
+
+  const compare = document.getElementById('compare');
+  if (previousScore !== null){
+    const diff = score - previousScore;
+    const move = diff > 0 ? 'up ' + diff : (diff < 0 ? 'down ' + Math.abs(diff) : 'level');
+    compare.textContent = 'Last attempt: ' + previousScore + ' out of 20. You are ' + move + ' this time.';
+    compare.style.display = 'block';
+  } else {
+    compare.style.display = 'none';
+  }
+  previousScore = score;
+
+  const review = document.getElementById('review');
+  review.innerHTML = '';
+  const sub = document.getElementById('reviewSub');
+
+  if (misses.length === 0){
+    document.getElementById('reviewHead').textContent = 'Nothing missed';
+    sub.textContent = '';
+    const ok = document.createElement('div');
+    ok.className = 'allright';
+    ok.textContent = 'All twenty correct. Scroll up if you want to reread the reasoning under each answer.';
+    review.appendChild(ok);
+  } else {
+    document.getElementById('reviewHead').textContent = 'What you missed';
+    sub.textContent = misses.length + (misses.length === 1 ? ' question' : ' questions') + ', with the answer and the reasoning behind it.';
+    misses.forEach(m => {
+      const box = document.createElement('div');
+      box.className = 'miss';
+
+      const qt = document.createElement('p');
+      qt.className = 'qt';
+      qt.textContent = m.item.topic + ', ' + m.item.day + ' — ' + m.item.q;
+      box.appendChild(qt);
+
+      const you = document.createElement('p');
+      you.className = 'you';
+      you.textContent = 'You chose: ' + (m.chosen === null ? 'nothing' : m.item.opts[m.chosen]);
+      box.appendChild(you);
+
+      const right = document.createElement('p');
+      right.className = 'right';
+      right.textContent = 'Answer: ' + m.item.opts[m.item.a];
+      box.appendChild(right);
+
+      const note = document.createElement('p');
+      note.className = 'note';
+      note.textContent = m.item.note;
+      box.appendChild(note);
+
+      review.appendChild(box);
+    });
+  }
+
+  result.classList.add('show');
+  checkBtn.disabled = true;
+  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+resetBtn.addEventListener('click', () => {
+  scored = false;
+  result.classList.remove('show');
+  shuffleAll();
+  build();
+  refresh();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+shuffleAll();
+build();
+refresh();
+</script>
+<script src="/current-affairs-paper/attempts.js"></script>
+</body>
+</html>
